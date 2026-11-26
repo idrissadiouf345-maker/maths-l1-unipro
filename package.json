@@ -1,0 +1,9 @@
+{
+  "name": "maths-l1-plateforme",
+  "version": "1.0.0",
+  "description": "Plateforme d'apprentissage des mathématiques pour Licence 1 Génie Informatique | UNIPRO",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  }
+}
