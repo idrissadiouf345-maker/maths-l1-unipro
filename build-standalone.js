@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const projectDir = '/Users/delfi/.gemini/antigravity/scratch/maths-l1-plateforme';
+const projectDir = process.cwd();
 
 const files = [
   'js/data/chapter1.js',
