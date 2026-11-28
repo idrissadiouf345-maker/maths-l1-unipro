@@ -6,6 +6,7 @@ import { chapter3Data } from "./data/chapter3.js";
 import { chapter4Data } from "./data/chapter4.js";
 import { chapter5Data } from "./data/chapter5.js";
 import { glossaryData } from "./data/glossary.js";
+import { glossarySimple } from "./data/simple.js";
 import { quizzesData } from "./data/quizzes.js";
 
 import { ProgressTracker } from "./components/progressTracker.js";
@@ -396,7 +397,8 @@ class MathPlatformApp {
       const filtered = glossaryData.filter(item => 
         item.term.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q) ||
-        item.definition.toLowerCase().includes(q)
+        item.definition.toLowerCase().includes(q) ||
+        ((glossarySimple[item.id] || {}).simple || '').toLowerCase().includes(q)
       );
 
       const grid = document.getElementById("glossary-results-grid");
@@ -413,6 +415,9 @@ class MathPlatformApp {
           <h3 class="gl-term">${item.term}</h3>
           <p class="gl-def">${item.definition}</p>
           <div class="gl-formula">$$${item.formula}$$</div>
+          ${(typeof glossarySimple !== 'undefined' && glossarySimple[item.id]) ? `
+          <div class="gl-simple"><strong><i class="fas fa-seedling"></i> En mots simples :</strong> ${glossarySimple[item.id].simple}</div>
+          <div class="gl-example"><strong><i class="fas fa-pen"></i> Exemple :</strong> ${glossarySimple[item.id].example}</div>` : ''}
         </div>
       `).join('');
 

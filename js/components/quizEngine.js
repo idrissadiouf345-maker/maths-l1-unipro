@@ -105,6 +105,11 @@ export class QuizEngine {
                     <strong><i class="fas fa-info-circle"></i> Explication détaillée :</strong>
                     <p>${q.explanation}</p>
                   </div>
+                  ${(typeof quizSimple !== 'undefined' && quizSimple[q.id]) ? `
+                  <div class="quiz-simple-box">
+                    <strong><i class="fas fa-seedling"></i> En termes simples :</strong>
+                    <p>${quizSimple[q.id]}</p>
+                  </div>` : ''}
                 ` : ''}
               </div>
             `;

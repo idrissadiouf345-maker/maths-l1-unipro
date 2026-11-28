@@ -1830,3 +1830,16 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Section « Pour bien démarrer » ===== */
+.step-beginner .step-card { border-left: 5px solid #16a34a; }
+.beginner-analogy { background: rgba(22,163,74,.1); padding: 1rem 1.2rem; border-radius: 10px; margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.7; }
+.beginner-h { margin: 1.2rem 0 .5rem; color: #15803d; }
+.beginner-vocab, .beginner-steps { line-height: 1.8; padding-left: 1.4rem; }
+.beginner-example { background: rgba(37,99,235,.07); padding: 1rem 1.2rem; border-radius: 10px; line-height: 1.8; }
+.beginner-tip { margin-top: 1rem; padding: .8rem 1rem; background: rgba(234,179,8,.15); border-radius: 8px; }
+
+/* ===== Glossaire et quiz : explications simples ===== */
+.gl-simple, .gl-example, .quiz-simple-box { margin-top: .7rem; padding: .7rem 1rem; border-radius: 8px; line-height: 1.7; }
+.gl-simple, .quiz-simple-box { background: rgba(22,163,74,.1); border-left: 4px solid #16a34a; }
+.gl-example { background: rgba(37,99,235,.07); }

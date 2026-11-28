@@ -3,6 +3,7 @@
 import { SagittalDiagram } from "./sagittalDiagram.js";
 import { QuadraticExplorer } from "./quadraticExplorer.js";
 import { MatrixCalculator } from "./matrixCalculator.js";
+import { beginnerGuides } from "../data/beginner.js";
 
 export class CourseViewer {
   constructor(containerId, progressTracker, onNavigate) {
@@ -74,6 +75,27 @@ export class CourseViewer {
             </div>
           </div>
         </section>
+
+        ${(typeof beginnerGuides !== 'undefined' && beginnerGuides[n.id]) ? (() => { const g = beginnerGuides[n.id]; return `
+        <!-- POUR BIEN DÉMARRER (sans jargon) -->
+        <section class="pedagogical-step step-beginner" id="step-beginner">
+          <div class="step-badge"><span class="step-num"><i class="fas fa-seedling"></i></span> Pour bien démarrer (sans jargon)</div>
+          <div class="step-card">
+            <div class="beginner-analogy"><strong>L'idée en une image :</strong> ${g.analogy}</div>
+            <h4 class="beginner-h"><i class="fas fa-spell-check"></i> Le vocabulaire expliqué</h4>
+            <ul class="beginner-vocab">${g.vocabulary.map(v => `<li><strong>${v.term}</strong> : ${v.meaning}</li>`).join('')}</ul>
+            <h4 class="beginner-h"><i class="fas fa-list-ol"></i> La méthode en peu de mots</h4>
+            <ol class="beginner-steps">${g.steps.map(t => `<li>${t}</li>`).join('')}</ol>
+            <h4 class="beginner-h"><i class="fas fa-pen"></i> Un exemple corrigé, ligne par ligne</h4>
+            <div class="beginner-example">
+              <p><strong>Énoncé :</strong> ${g.example.enonce}</p>
+              <ol>${g.example.solution.map(t => `<li>${t}</li>`).join('')}</ol>
+              <p><strong>Réponse :</strong> $$${g.example.result}$$</p>
+              <p><strong>Vérification :</strong> ${g.example.check}</p>
+            </div>
+            <p class="beginner-tip"><i class="fas fa-exclamation-circle"></i> ${g.tip}</p>
+          </div>
+        </section>`; })() : ''}
 
         <!-- 2. EXPLICATION INTUITIVE -->
         <section class="pedagogical-step step-intuition" id="step-2">
