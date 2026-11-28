@@ -21,7 +21,15 @@ export const glossarySimple = {
   "g-viete": { simple: "Sans calculer les racines, on connaît tout de suite leur somme et leur produit grâce aux coefficients.", example: "Pour $x^2 - 5x + 6 = 0$ : $S = 5$ et $P = 6$. Les racines sont $2$ et $3$ (car $2 + 3 = 5$ et $2 \\times 3 = 6$)." },
   "g-signe-trinome": { simple: "Le trinôme a le signe de $a$ à l'extérieur des racines et le signe contraire entre les racines. Sans racine, il a toujours le signe de $a$.", example: "$x^2 - 5x + 6$ (racines $2$ et $3$, $a = 1 > 0$) est négatif entre $2$ et $3$. Test : en $x = 2{,}5$ on trouve $-0{,}25$, c'est bien négatif." },
   "g-matrice-prod": { simple: "On combine chaque ligne de la première matrice avec chaque colonne de la seconde : on multiplie terme à terme puis on additionne.", example: "$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\times \\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix}$ : première case $1 \\times 5 + 2 \\times 7 = 19$. On trouve $\\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}$." },
-  "g-matrice-det-inv": { simple: "Le déterminant $ad - bc$ dit si l'inverse existe (il doit être différent de $0$). L'inverse est la matrice qui « annule » $A$.", example: "$A = \\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\end{pmatrix}$ : $\\det(A) = 12 - 10 = 2$, donc $A$ est inversible." }
+  "g-matrice-det-inv": { simple: "Le déterminant $ad - bc$ dit si l'inverse existe (il doit être différent de $0$). L'inverse est la matrice qui « annule » $A$.", example: "$A = \\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\end{pmatrix}$ : $\\det(A) = 12 - 10 = 2$, donc $A$ est inversible." },
+  "g-imagedirecte": {
+    "simple": "Tu prends un groupe de départ, tu suis toutes ses flèches et tu notes où elles arrivent. Cette liste d'arrivées s'appelle l'image directe du groupe.",
+    "example": "$f(x) = 2x + 1$ et $A = [0, 3]$ : $f(A) = [1, 7]$."
+  },
+  "g-imagereciproque": {
+    "simple": "Tu prends un groupe d'arrivée et tu cherches tous ceux du départ dont la flèche tombe dedans. Cela marche même si la fonction n'est pas bijective, et le résultat peut être vide.",
+    "example": "$f(x) = x^2$ et $B = [1, 4]$ : $f^{-1}(B) = [-2, -1] \\cup [1, 2]$."
+  }
 };
 
 export const quizSimple = {
@@ -37,5 +45,7 @@ export const quizSimple = {
   "q4-1": "$\\Delta < 0$ signifie que la parabole ne coupe jamais l'axe horizontal. Elle reste donc entièrement d'un seul côté, et ce côté est donné par $a$ : positif si $a > 0$, négatif si $a < 0$.",
   "q4-2": "Pas besoin de trouver les racines : $S = -\\frac{b}{a} = -\\frac{-8}{2} = 4$ et $P = \\frac{c}{a} = \\frac{6}{2} = 3$. Vérification : les racines sont $1$ et $3$, leur somme fait $4$ et leur produit fait $3$. Attention au signe : $b = -8$ donc $-b = +8$.",
   "q5-1": "Déterminant = (haut-gauche × bas-droite) − (haut-droite × bas-gauche) $= 3 \\times 4 - 5 \\times 2 = 12 - 10 = 2$. Le piège classique est de faire une addition au lieu de la soustraction, ou de se tromper dans l'ordre.",
-  "q5-2": "Contre-exemple : $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$. On trouve $AB = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ mais $BA = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$. Ce n'est pas pareil. Contrairement aux nombres, l'ordre compte, même pour des matrices carrées."
+  "q5-2": "Contre-exemple : $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$. On trouve $AB = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ mais $BA = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$. Ce n'est pas pareil. Contrairement aux nombres, l'ordre compte, même pour des matrices carrées.",
+  "q1-5": "On cherche tous les nombres dont le carré tombe entre $1$ et $4$. Le carré de $1{,}5$ est $2{,}25$ : ça marche. Mais le carré de $-1{,}5$ aussi ! Il ne faut donc pas oublier les négatifs. La réponse $[1, 2]$ oublie les négatifs ; $[-2, 2]$ inclut $0$, dont le carré ($0$) n'est pas dans $[1, 4]$ ; $[1, 16]$ est l'image DIRECTE de $[1, 4]$, pas l'image réciproque.",
+  "q1-6": "On applique la machine aux deux bouts : $0 \\to 1$ et $3 \\to 7$. Comme la machine ne fait que monter, tout ce qui est entre les deux bouts donne des résultats entre $1$ et $7$. $[0, 3]$ est le groupe de DÉPART, pas son image. Les réponses $[1, 6]$ et $[2, 7]$ viennent d'une erreur de calcul à un bout."
 };

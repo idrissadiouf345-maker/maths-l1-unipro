@@ -1854,3 +1854,8 @@ body {
 .typed-sol summary { cursor: pointer; font-weight: 600; color: #2563eb; margin: .5rem 0; }
 .typed-sol ol { line-height: 1.8; padding-left: 1.4rem; }
 .typed-res { margin-top: .5rem; padding: .5rem 1rem; background: rgba(22,163,74,.12); border-radius: 8px; }
+
+/* ===== Comprendre depuis zéro ===== */
+.step-scratch .step-card { border-left: 5px solid #f59e0b; }
+.scratch-intro { font-style: italic; margin-bottom: .8rem; }
+.scratch-p { font-size: 1.08rem; line-height: 1.85; margin: .7rem 0; }

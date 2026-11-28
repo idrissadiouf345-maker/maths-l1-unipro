@@ -5,6 +5,7 @@ import { QuadraticExplorer } from "./quadraticExplorer.js";
 import { MatrixCalculator } from "./matrixCalculator.js";
 import { beginnerGuides } from "../data/beginner.js";
 import { exampleBank } from "../data/examples.js";
+import { scratchBank } from "../data/scratch.js";
 
 export class CourseViewer {
   constructor(containerId, progressTracker, onNavigate) {
@@ -76,6 +77,16 @@ export class CourseViewer {
             </div>
           </div>
         </section>
+
+        ${(typeof scratchBank !== 'undefined' && scratchBank[n.id]) ? `
+        <!-- COMPRENDRE DEPUIS ZÉRO -->
+        <section class="pedagogical-step step-scratch" id="step-scratch">
+          <div class="step-badge"><span class="step-num"><i class="fas fa-lightbulb"></i></span> Comprendre depuis zéro</div>
+          <div class="step-card">
+            <p class="scratch-intro">Ici, on explique comme si tu n'avais jamais fait de maths. Prends ton temps, lis tranquillement.</p>
+            ${scratchBank[n.id].map(t => `<p class="scratch-p">${t}</p>`).join('')}
+          </div>
+        </section>` : ''}
 
         ${(typeof beginnerGuides !== 'undefined' && beginnerGuides[n.id]) ? (() => { const g = beginnerGuides[n.id]; return `
         <!-- POUR BIEN DÉMARRER (sans jargon) -->

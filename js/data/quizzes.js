@@ -54,7 +54,31 @@ export const quizzesData = {
         ],
         correctIndex: 2,
         explanation: "Pour qu'une application soit surjective, l'ensemble image $f(E)$ doit recouvrir tout $F$. Comme $\\text{Card}(f(E)) \\le \\text{Card}(E) = 4$, l'image ne peut contenir au plus que 4 éléments, elle ne pourra jamais recouvrir les 5 éléments de $F$."
-      }
+      },
+        {
+          "id": "q1-5",
+          "question": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Quelle est l'image réciproque $f^{-1}([1, 4])$ ?",
+          "options": [
+            "$[1, 2]$",
+            "$[-2, -1] \\cup [1, 2]$",
+            "$[-2, 2]$",
+            "$[1, 16]$"
+          ],
+          "correctIndex": 1,
+          "explanation": "On cherche les $x$ tels que $1 \\leq x^2 \\leq 4$, c'est-à-dire $1 \\leq |x| \\leq 2$. Donc $x \\in [1, 2]$ ou $x \\in [-2, -1]$."
+        },
+        {
+          "id": "q1-6",
+          "question": "Soit $f(x) = 2x + 1$ de $\\mathbb{R}$ dans $\\mathbb{R}$ et $A = [0, 3]$. Quelle est l'image directe $f(A)$ ?",
+          "options": [
+            "$[1, 7]$",
+            "$[0, 3]$",
+            "$[1, 6]$",
+            "$[2, 7]$"
+          ],
+          "correctIndex": 0,
+          "explanation": "$f$ est croissante : $f(0) = 1$ et $f(3) = 7$. Donc $f(A) = [1, 7]$."
+        }
     ]
   },
   // Mini-contrôle Chapitre 2 (Polynômes)

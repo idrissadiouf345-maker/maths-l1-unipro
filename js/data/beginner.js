@@ -519,6 +519,39 @@ export const beginnerGuides = {
       check: "Ligne par colonne : $2 \\times 3 + 1 \\times (-5) = 1$ ; $2 \\times (-1) + 1 \\times 2 = 0$ ; $5 \\times 3 + 3 \\times (-5) = 0$ ; $5 \\times (-1) + 3 \\times 2 = 1$. On retrouve $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$, la matrice identité."
     },
     tip: "Attention : $AB$ et $BA$ sont en général différents. L'ordre dans lequel on multiplie les matrices compte."
-  }
+  },
 
+  "notion-1-c2b": {
+    "analogy": "**Image directe** : tu éclaires un groupe d'élèves avec une lampe de poche et tu notes toutes les tables qui s'allument. **Image réciproque** : tu choisis un groupe de tables, et tu cherches tous les élèves assis à ces tables.",
+    "vocabulary": [
+      {
+        "term": "$f(A)$ (image directe)",
+        "meaning": "Tout ce qu'on obtient en appliquant $f$ aux éléments de $A$. C'est un paquet du côté ARRIVÉE."
+      },
+      {
+        "term": "$f^{-1}(B)$ (image réciproque)",
+        "meaning": "Tous les éléments de départ dont l'image est dans $B$. C'est un paquet du côté DÉPART."
+      },
+      {
+        "term": "Partie",
+        "meaning": "Un sous-ensemble : un petit paquet pris dans un ensemble plus grand."
+      }
+    ],
+    "steps": [
+      "Repère si on te donne un groupe de départ $A$ (alors on cherche $f(A)$) ou un groupe d'arrivée $B$ (alors on cherche $f^{-1}(B)$).",
+      "Pour $f(A)$ : calcule les images des éléments de $A$ (aux bords si la fonction est croissante).",
+      "Pour $f^{-1}(B)$ : écris la condition « $f(x) \\in B$ » et résous l'inégalité ou l'équation obtenue."
+    ],
+    "example": {
+      "enonce": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Calculer $f([1, 3])$ et $f^{-1}([4, 9])$.",
+      "solution": [
+        "Image directe : sur $[1, 3]$, la fonction carré est croissante. $f(1) = 1$ et $f(3) = 9$, donc $f([1, 3]) = [1, 9]$.",
+        "Image réciproque : on cherche les $x$ tels que $4 \\leq x^2 \\leq 9$, c'est-à-dire $2 \\leq |x| \\leq 3$.",
+        "Soit $2 \\leq x \\leq 3$, soit $-3 \\leq x \\leq -2$."
+      ],
+      "result": "f([1,3]) = [1, 9] \\quad \\text{et} \\quad f^{-1}([4,9]) = [-3, -2] \\cup [2, 3]",
+      "check": "Test : $x = -2{,}5$ donne $x^2 = 6{,}25 \\in [4, 9]$, donc $-2{,}5$ doit bien être dans $f^{-1}([4, 9])$. C'est le cas."
+    },
+    "tip": "N'oublie pas les valeurs négatives avec le carré : si $3$ convient, $-3$ convient aussi."
+  }
 };

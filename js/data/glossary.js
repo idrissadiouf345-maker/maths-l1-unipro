@@ -73,6 +73,20 @@ export const glossaryData = [
     formula: "f^{-1}(y) = x \\iff f(x) = y \\quad \\text{et} \\quad f^{-1} \\circ f = \\text{id}_E"
   },
   {
+    "id": "g-imagedirecte",
+    "term": "Image directe",
+    "category": "Chapitre 1 : Applications",
+    "definition": "Pour $A \\subseteq E$, l'image directe de $A$ par $f$ est l'ensemble des images des éléments de $A$ : $f(A) = \\{f(x) \\mid x \\in A\\}$. C'est une partie de $F$.",
+    "formula": "f(A) = \\{ f(x) \\mid x \\in A \\} = \\{ y \\in F \\mid \\exists x \\in A,\\ y = f(x) \\}"
+  },
+  {
+    "id": "g-imagereciproque",
+    "term": "Image réciproque",
+    "category": "Chapitre 1 : Applications",
+    "definition": "Pour $B \\subseteq F$, l'image réciproque de $B$ par $f$ est l'ensemble des éléments de $E$ dont l'image est dans $B$. C'est une partie de $E$, définie même si $f$ n'est pas bijective.",
+    "formula": "f^{-1}(B) = \\{ x \\in E \\mid f(x) \\in B \\}"
+  },
+  {
     id: "g-degre",
     term: "Degré d'un polynôme",
     category: "Chapitre 2 : Polynômes",

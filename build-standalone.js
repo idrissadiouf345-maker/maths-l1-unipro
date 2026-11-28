@@ -15,6 +15,7 @@ const files = [
   'js/data/beginner.js',
   'js/data/simple.js',
   'js/data/examples.js',
+  'js/data/scratch.js',
   'js/components/progressTracker.js',
   'js/components/sagittalDiagram.js',
   'js/components/quadraticExplorer.js',

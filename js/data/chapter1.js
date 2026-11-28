@@ -438,7 +438,7 @@ export const chapter1Data = {
       id: "part-1-c",
       title: "Partie C : Les Applications (Cœur du Chapitre)",
       status: "in_progress", // En cours d'étude par l'utilisateur !
-      badge: "Reprise ici : Notion C.4 (Surjection) et C.5 (Bijection)",
+      badge: "Reprise ici : Notion C.5 (Surjection) et C.6 (Bijection)",
       notions: [
         {
           id: "notion-1-c1",
@@ -687,8 +687,153 @@ export const chapter1Data = {
           summary: "• Restriction $f|_A$ : on rétrécit le domaine de départ à $A$.<br>• Prolongement : on étend le domaine à un sur-ensemble.<br>• Un prolongement nécessite de définir l'image de tous les nouveaux points."
         },
         {
+          "id": "notion-1-c2b",
+          "title": "C.3 - Image directe et image réciproque",
+          "tag": "Image directe & réciproque",
+          "definition": {
+            "formal": "Soit $f : E \\to F$ une application.<br>• L'**image directe** d'une partie $A \\subseteq E$ est l'ensemble des images des éléments de $A$ :<br>$$f(A) = \\{ f(x) \\mid x \\in A \\} = \\{ y \\in F \\mid \\exists x \\in A,\\ y = f(x) \\}$$<br>• L'**image réciproque** d'une partie $B \\subseteq F$ est l'ensemble des éléments de $E$ dont l'image appartient à $B$ :<br>$$f^{-1}(B) = \\{ x \\in E \\mid f(x) \\in B \\}$$<br>On a $f(A) \\subseteq F$ et $f^{-1}(B) \\subseteq E$. La notation $f^{-1}(B)$ a un sens pour **toute** application $f$, bijective ou non.",
+            "simple": "L'image directe, c'est « où vont atterrir les éléments de $A$ ? » : on part d'un groupe de départ et on note tous les points d'arrivée touchés. L'image réciproque, c'est « qui arrive dans $B$ ? » : on part d'un groupe d'arrivée et on cherche tous les éléments de départ dont la flèche y tombe."
+          },
+          "intuition": {
+            "meaning": "L'image directe suit les flèches vers l'avant (du départ vers l'arrivée). L'image réciproque remonte les flèches vers l'arrière, mais sans exiger qu'on puisse « revenir » de façon unique : elle renvoie simplement le paquet de tous les éléments concernés.",
+            "useCase": "Requêtes de filtrage dans une base de données (garder les lignes dont la valeur est dans un intervalle), étude des valeurs prises par une fonction, résolution d'inéquations du type $f(x) \\in B$.",
+            "howToRecognize": "Si l'énoncé donne un groupe $A$ du côté du départ et demande $f(A)$ : image directe. S'il donne un groupe $B$ du côté de l'arrivée et demande $f^{-1}(B)$ : image réciproque. Ne la confonds pas avec la fonction réciproque $f^{-1}$, qui n'existe que pour une bijection."
+          },
+          "formulas": [
+            {
+              "latex": "f(A) = \\{ f(x) \\mid x \\in A \\} \\qquad f^{-1}(B) = \\{ x \\in E \\mid f(x) \\in B \\}",
+              "explanation": "À gauche : on applique $f$ à tous les éléments de $A$. À droite : on garde les éléments de $E$ dont l'image tombe dans $B$.",
+              "conditions": "$A \\subseteq E$ et $B \\subseteq F$.",
+              "examples": [
+                "$f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$ : $f([-2, 3]) = [0, 9]$ et $f^{-1}([1, 4]) = [-2, -1] \\cup [1, 2]$."
+              ]
+            },
+            {
+              "latex": "f(A \\cup A') = f(A) \\cup f(A') \\qquad f^{-1}(B \\cup B') = f^{-1}(B) \\cup f^{-1}(B') \\qquad f^{-1}(B \\cap B') = f^{-1}(B) \\cap f^{-1}(B')",
+              "explanation": "L'image directe et l'image réciproque « passent » à travers l'union. L'image réciproque passe aussi à travers l'intersection.",
+              "conditions": "Valable pour toute application $f$.",
+              "examples": [
+                "Avec $f(x) = x^2$ : $f^{-1}([1, 4] \\cap [2, 9]) = f^{-1}([2, 4]) = [-2, -\\sqrt{2}] \\cup [\\sqrt{2}, 2]$."
+              ]
+            },
+            {
+              "latex": "f(A \\cap A') \\subseteq f(A) \\cap f(A') \\qquad A \\subseteq f^{-1}(f(A)) \\qquad f(f^{-1}(B)) \\subseteq B",
+              "explanation": "Trois inclusions qui peuvent être strictes. L'égalité n'est garantie que sous des hypothèses sur $f$.",
+              "conditions": "Égalité dans les deux premières si $f$ est injective ; dans la troisième si $f$ est surjective.",
+              "examples": [
+                "$f(x) = x^2$, $A = [-2, -1]$ et $A' = [1, 2]$ : $A \\cap A' = \\emptyset$ donc $f(A \\cap A') = \\emptyset$, mais $f(A) \\cap f(A') = [1, 4]$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "level": "Niveau 1 : Découverte",
+              "title": "Image directe et réciproque d'une fonction affine",
+              "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = 2x + 1$. Calculer $f(A)$ pour $A = [0, 3]$ et $f^{-1}(B)$ pour $B = [-1, 5]$.",
+              "target": "Les deux paquets $f(A)$ (côté arrivée) et $f^{-1}(B)$ (côté départ).",
+              "method": "Pour l'image directe, on calcule les valeurs aux bords (la fonction est croissante). Pour l'image réciproque, on résout une double inégalité.",
+              "calculations": [
+                "Image directe : $f$ est croissante car le coefficient $2$ est positif. Le plus petit résultat vient de $0$, le plus grand de $3$.",
+                "$f(0) = 1$ et $f(3) = 7$, donc $f(A) = [1, 7]$.",
+                "Image réciproque : on cherche les $x$ tels que $-1 \\leq 2x + 1 \\leq 5$.",
+                "On retire $1$ : $-2 \\leq 2x \\leq 4$. On divise par $2$ : $-1 \\leq x \\leq 2$."
+              ],
+              "reasoning": "L'image directe part de A et regarde où on arrive. L'image réciproque part de B et regarde d'où on vient.",
+              "result": "f(A) = [1, 7] \\quad \\text{et} \\quad f^{-1}(B) = [-1, 2]",
+              "validation": "$f(-1) = -1$ et $f(2) = 5$ sont bien aux bords de $B$, et $f(0) = 1 \\in B$ avec $0 \\in [-1, 2]$."
+            },
+            {
+              "level": "Niveau 2 : Intermédiaire",
+              "title": "Avec un ensemble fini",
+              "enonce": "Soit $f : \\{1,2,3,4,5\\} \\to \\{a,b,c,d\\}$ avec $f(1) = a$, $f(2) = a$, $f(3) = b$, $f(4) = c$, $f(5) = c$. Calculer $f(\\{1,2,4\\})$, $f^{-1}(\\{a,d\\})$ et $f^{-1}(\\{d\\})$.",
+              "target": "Trois paquets obtenus en suivant les flèches dans un sens ou dans l'autre.",
+              "method": "On dessine les flèches et on les suit.",
+              "calculations": [
+                "$f(\\{1,2,4\\})$ : $f(1) = a$, $f(2) = a$, $f(4) = c$. On obtient $\\{a, c\\}$ (le $a$ n'est écrit qu'une fois).",
+                "$f^{-1}(\\{a,d\\})$ : qui arrive sur $a$ ? $1$ et $2$. Qui arrive sur $d$ ? Personne. Donc $\\{1, 2\\}$.",
+                "$f^{-1}(\\{d\\})$ : personne n'arrive sur $d$, donc $\\emptyset$."
+              ],
+              "reasoning": "Une image réciproque peut être vide : ce n'est pas un problème, c'est simplement qu'aucune flèche n'arrive dans B.",
+              "result": "f(\\{1,2,4\\}) = \\{a, c\\},\\ f^{-1}(\\{a,d\\}) = \\{1, 2\\},\\ f^{-1}(\\{d\\}) = \\emptyset",
+              "validation": "$f^{-1}(F) = E$ : en prenant tout l'arrivée, on retrouve tous les éléments de départ."
+            },
+            {
+              "level": "Niveau 3 : Universitaire",
+              "title": "Les inclusions peuvent être strictes",
+              "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Avec $A = [0, 1]$ et $B = [-4, 4]$, montrer que $A \\subsetneq f^{-1}(f(A))$ et $f(f^{-1}(B)) \\subsetneq B$.",
+              "target": "Deux inclusions strictes, c'est-à-dire sans égalité.",
+              "method": "On calcule chaque ensemble étape par étape.",
+              "calculations": [
+                "$f(A) = f([0, 1]) = [0, 1]$.",
+                "$f^{-1}([0, 1]) = \\{x \\mid 0 \\leq x^2 \\leq 1\\} = [-1, 1]$, qui contient strictement $A = [0, 1]$.",
+                "$f^{-1}(B) = \\{x \\mid -4 \\leq x^2 \\leq 4\\} = [-2, 2]$.",
+                "$f([-2, 2]) = [0, 4]$, qui est strictement inclus dans $B = [-4, 4]$."
+              ],
+              "reasoning": "La première égalité échoue car $f$ n'est pas injective ($-x$ et $x$ ont la même image). La seconde échoue car $f$ n'est pas surjective (les négatifs ne sont pas atteints).",
+              "result": "A \\subsetneq f^{-1}(f(A)) \\quad \\text{et} \\quad f(f^{-1}(B)) \\subsetneq B",
+              "validation": "Test : $-1 \\in f^{-1}(f(A))$ mais $-1 \\notin A$. Et $-3 \\in B$ mais $-3$ n'est l'image de rien."
+            }
+          ],
+          "frequentErrors": [
+            {
+              "error": "Confondre $f^{-1}(B)$ (image réciproque) avec la fonction réciproque $f^{-1}$.",
+              "whyFalse": "L'image réciproque existe pour toute application : c'est un ensemble de points de départ. La fonction réciproque n'existe que si $f$ est bijective.",
+              "howToAvoid": "Regarde ce qu'il y a entre parenthèses : un ENSEMBLE $B$ (image réciproque) ou un ÉLÉMENT $y$ (fonction réciproque)."
+            },
+            {
+              "error": "Croire que $f(A \\cap A') = f(A) \\cap f(A')$ toujours.",
+              "whyFalse": "Avec $f(x) = x^2$, $A = [-2, -1]$ et $A' = [1, 2]$ : $A \\cap A' = \\emptyset$ mais $f(A) \\cap f(A') = [1, 4]$.",
+              "howToAvoid": "Retiens : seule l'inclusion $\\subseteq$ est sûre. L'égalité demande que $f$ soit injective."
+            },
+            {
+              "error": "Penser que l'image réciproque d'un ensemble non vide est toujours non vide.",
+              "whyFalse": "Si aucune flèche n'arrive dans $B$, alors $f^{-1}(B) = \\emptyset$. Exemple : $f(x) = x^2$ et $B = [-5, -1]$.",
+              "howToAvoid": "Demande-toi toujours : « est-ce que $B$ est atteint par $f$ ? »"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "exo-1-c2b-1",
+              "level": "Facile",
+              "question": "Soit $f(x) = x + 5$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f([1, 3])$.",
+              "solution": "La fonction ajoute $5$, elle est croissante : $f(1) = 6$ et $f(3) = 8$. Donc $f([1, 3]) = [6, 8]$."
+            },
+            {
+              "id": "exo-1-c2b-2",
+              "level": "Facile",
+              "question": "Soit $f(x) = 3x$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f^{-1}([0, 6])$.",
+              "solution": "On cherche les $x$ tels que $0 \\leq 3x \\leq 6$. On divise par $3$ : $0 \\leq x \\leq 2$. Donc $f^{-1}([0, 6]) = [0, 2]$."
+            },
+            {
+              "id": "exo-1-c2b-3",
+              "level": "Intermédiaire",
+              "question": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f([-3, 2])$.",
+              "solution": "Le carré est minimal en $x = 0$ (qui est dans $[-3, 2]$) où il vaut $0$. Le plus grand carré est atteint au point le plus éloigné de $0$, c'est-à-dire $x = -3$, où il vaut $9$. Donc $f([-3, 2]) = [0, 9]$."
+            },
+            {
+              "id": "exo-1-c2b-4",
+              "level": "Intermédiaire",
+              "question": "Soit $f(x) = |x|$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f^{-1}(]1, 3[)$.",
+              "solution": "On cherche les $x$ tels que $1 < |x| < 3$. Soit $1 < x < 3$, soit $-3 < x < -1$. Donc $f^{-1}(]1, 3[) = ]-3, -1[ \\cup ]1, 3[$."
+            },
+            {
+              "id": "exo-1-c2b-5",
+              "level": "Difficile",
+              "question": "Montrer que $f(A \\cup A') = f(A) \\cup f(A')$ pour toute application $f : E \\to F$ et toutes parties $A, A'$ de $E$.",
+              "solution": "Soit $y \\in F$. $y \\in f(A \\cup A')$ équivaut à : il existe $x \\in A \\cup A'$ tel que $y = f(x)$. Cela équivaut à : (il existe $x \\in A$ tel que $y = f(x)$) OU (il existe $x \\in A'$ tel que $y = f(x)$), c'est-à-dire $y \\in f(A)$ ou $y \\in f(A')$, soit $y \\in f(A) \\cup f(A')$. Les deux ensembles ont les mêmes éléments : ils sont égaux."
+            },
+            {
+              "id": "exo-1-c2b-6",
+              "level": "Difficile",
+              "question": "Montrer que $f^{-1}(B \\cap B') = f^{-1}(B) \\cap f^{-1}(B')$ pour toutes parties $B, B'$ de $F$.",
+              "solution": "Soit $x \\in E$. $x \\in f^{-1}(B \\cap B')$ équivaut à $f(x) \\in B \\cap B'$, c'est-à-dire à $f(x) \\in B$ ET $f(x) \\in B'$, c'est-à-dire à $x \\in f^{-1}(B)$ ET $x \\in f^{-1}(B')$, soit $x \\in f^{-1}(B) \\cap f^{-1}(B')$."
+            }
+          ],
+          "summary": "• $f(A)$ : image directe = ce qu'on obtient en appliquant $f$ à tous les éléments de $A$ (sous-ensemble de $F$).<br>• $f^{-1}(B)$ : image réciproque = tous les éléments de $E$ dont l'image est dans $B$ (sous-ensemble de $E$).<br>• $f^{-1}(B)$ existe toujours, même si $f$ n'est pas bijective.<br>• Passent à l'union : $f(A \\cup A')$ et $f^{-1}(B \\cup B')$. $f^{-1}$ passe aussi à l'intersection.<br>• Inclusions : $f(A \\cap A') \\subseteq f(A) \\cap f(A')$, $A \\subseteq f^{-1}(f(A))$, $f(f^{-1}(B)) \\subseteq B$."
+        },
+        {
           id: "notion-1-c3",
-          title: "C.3 - Application Injective (Injection)",
+          title: "C.4 - Application Injective (Injection)",
           tag: "Injection",
           definition: {
             formal: "Une application $f : E \\to F$ est **injective** (ou est une **injection**) si deux éléments distincts de l'ensemble de départ ont toujours des images distinctes :<br>$$\\forall x_1, x_2 \\in E, \\quad x_1 \\ne x_2 \\implies f(x_1) \\ne f(x_2)$$<br>Par contraposée, la définition opérationnelle la plus utilisée pour les démonstrations est :<br>$$\\forall x_1, x_2 \\in E, \\quad f(x_1) = f(x_2) \\implies x_1 = x_2$$<br>De manière équivalente, $f$ est injective si et seulement si tout élément $y \\in F$ possède **au plus un antécédent** dans $E$ (c'est-à-dire 0 ou 1 antécédent).",
@@ -831,7 +976,7 @@ export const chapter1Data = {
         },
         {
           id: "notion-1-c4",
-          title: "C.4 - Application Surjective (Surjection) — [POINT DE REPRISE]",
+          title: "C.5 - Application Surjective (Surjection) — [POINT DE REPRISE]",
           tag: "Surjection (Reprise de cours)",
           isCurrentFocus: true, // Marqueur visuel de reprise
           definition: {
@@ -980,7 +1125,7 @@ export const chapter1Data = {
         },
         {
           id: "notion-1-c5",
-          title: "C.5 - Application Bijective (Bijection)",
+          title: "C.6 - Application Bijective (Bijection)",
           tag: "Bijection",
           definition: {
             formal: "Une application $f : E \\to F$ est **bijective** (ou est une **bijection**) si elle est à la fois **injective** et **surjective** :<br>$$\\forall y \\in F, \\quad \\exists ! x \\in E, \\quad y = f(x)$$<br>Cela signifie que tout élément $y$ de l'ensemble d'arrivée $F$ possède un **unique antécédent** $x$ dans l'ensemble de départ $E$.",
@@ -1117,7 +1262,7 @@ export const chapter1Data = {
         },
         {
           id: "notion-1-c6",
-          title: "C.6 - Composition des Applications",
+          title: "C.7 - Composition des Applications",
           tag: "Composition",
           definition: {
             formal: "Soient trois ensembles $E, F, G$, et deux applications $f : E \\to F$ et $g : F \\to G$. La **composée** de $f$ par $g$, notée $g \\circ f$ (lire « $g$ rond $f$ »), est l'application de $E$ dans $G$ définie par :<br>$$\\forall x \\in E, \\quad (g \\circ f)(x) = g(f(x))$$<br>ATTENTION à l'ordre d'évaluation : $f$ est appliquée en premier, puis $g$ est appliquée au résultat.",
@@ -1260,7 +1405,7 @@ export const chapter1Data = {
         },
         {
           id: "notion-1-c7",
-          title: "C.7 - Application Réciproque d'une Bijection",
+          title: "C.8 - Application Réciproque d'une Bijection",
           tag: "Application Réciproque",
           definition: {
             formal: "Soit $f : E \\to F$ une application **bijective**. L'**application réciproque** de $f$, notée $f^{-1}$ (lire « $f$ moins un »), est l'unique application de $F$ dans $E$ telle que :<br>$$\\forall y \\in F, \\quad \\forall x \\in E, \\quad f^{-1}(y) = x \\iff f(x) = y$$<br>Elle vérifie les relations fondamentales d'inversion :<br>$$f^{-1} \\circ f = \\text{id}_E \\quad \\text{et} \\quad f \\circ f^{-1} = \\text{id}_F$$",

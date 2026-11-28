@@ -442,7 +442,7 @@ const chapter1Data = {
       id: "part-1-c",
       title: "Partie C : Les Applications (Cœur du Chapitre)",
       status: "in_progress", // En cours d'étude par l'utilisateur !
-      badge: "Reprise ici : Notion C.4 (Surjection) et C.5 (Bijection)",
+      badge: "Reprise ici : Notion C.5 (Surjection) et C.6 (Bijection)",
       notions: [
         {
           id: "notion-1-c1",
@@ -691,8 +691,153 @@ const chapter1Data = {
           summary: "• Restriction $f|_A$ : on rétrécit le domaine de départ à $A$.<br>• Prolongement : on étend le domaine à un sur-ensemble.<br>• Un prolongement nécessite de définir l'image de tous les nouveaux points."
         },
         {
+          "id": "notion-1-c2b",
+          "title": "C.3 - Image directe et image réciproque",
+          "tag": "Image directe & réciproque",
+          "definition": {
+            "formal": "Soit $f : E \\to F$ une application.<br>• L'**image directe** d'une partie $A \\subseteq E$ est l'ensemble des images des éléments de $A$ :<br>$$f(A) = \\{ f(x) \\mid x \\in A \\} = \\{ y \\in F \\mid \\exists x \\in A,\\ y = f(x) \\}$$<br>• L'**image réciproque** d'une partie $B \\subseteq F$ est l'ensemble des éléments de $E$ dont l'image appartient à $B$ :<br>$$f^{-1}(B) = \\{ x \\in E \\mid f(x) \\in B \\}$$<br>On a $f(A) \\subseteq F$ et $f^{-1}(B) \\subseteq E$. La notation $f^{-1}(B)$ a un sens pour **toute** application $f$, bijective ou non.",
+            "simple": "L'image directe, c'est « où vont atterrir les éléments de $A$ ? » : on part d'un groupe de départ et on note tous les points d'arrivée touchés. L'image réciproque, c'est « qui arrive dans $B$ ? » : on part d'un groupe d'arrivée et on cherche tous les éléments de départ dont la flèche y tombe."
+          },
+          "intuition": {
+            "meaning": "L'image directe suit les flèches vers l'avant (du départ vers l'arrivée). L'image réciproque remonte les flèches vers l'arrière, mais sans exiger qu'on puisse « revenir » de façon unique : elle renvoie simplement le paquet de tous les éléments concernés.",
+            "useCase": "Requêtes de filtrage dans une base de données (garder les lignes dont la valeur est dans un intervalle), étude des valeurs prises par une fonction, résolution d'inéquations du type $f(x) \\in B$.",
+            "howToRecognize": "Si l'énoncé donne un groupe $A$ du côté du départ et demande $f(A)$ : image directe. S'il donne un groupe $B$ du côté de l'arrivée et demande $f^{-1}(B)$ : image réciproque. Ne la confonds pas avec la fonction réciproque $f^{-1}$, qui n'existe que pour une bijection."
+          },
+          "formulas": [
+            {
+              "latex": "f(A) = \\{ f(x) \\mid x \\in A \\} \\qquad f^{-1}(B) = \\{ x \\in E \\mid f(x) \\in B \\}",
+              "explanation": "À gauche : on applique $f$ à tous les éléments de $A$. À droite : on garde les éléments de $E$ dont l'image tombe dans $B$.",
+              "conditions": "$A \\subseteq E$ et $B \\subseteq F$.",
+              "examples": [
+                "$f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$ : $f([-2, 3]) = [0, 9]$ et $f^{-1}([1, 4]) = [-2, -1] \\cup [1, 2]$."
+              ]
+            },
+            {
+              "latex": "f(A \\cup A') = f(A) \\cup f(A') \\qquad f^{-1}(B \\cup B') = f^{-1}(B) \\cup f^{-1}(B') \\qquad f^{-1}(B \\cap B') = f^{-1}(B) \\cap f^{-1}(B')",
+              "explanation": "L'image directe et l'image réciproque « passent » à travers l'union. L'image réciproque passe aussi à travers l'intersection.",
+              "conditions": "Valable pour toute application $f$.",
+              "examples": [
+                "Avec $f(x) = x^2$ : $f^{-1}([1, 4] \\cap [2, 9]) = f^{-1}([2, 4]) = [-2, -\\sqrt{2}] \\cup [\\sqrt{2}, 2]$."
+              ]
+            },
+            {
+              "latex": "f(A \\cap A') \\subseteq f(A) \\cap f(A') \\qquad A \\subseteq f^{-1}(f(A)) \\qquad f(f^{-1}(B)) \\subseteq B",
+              "explanation": "Trois inclusions qui peuvent être strictes. L'égalité n'est garantie que sous des hypothèses sur $f$.",
+              "conditions": "Égalité dans les deux premières si $f$ est injective ; dans la troisième si $f$ est surjective.",
+              "examples": [
+                "$f(x) = x^2$, $A = [-2, -1]$ et $A' = [1, 2]$ : $A \\cap A' = \\emptyset$ donc $f(A \\cap A') = \\emptyset$, mais $f(A) \\cap f(A') = [1, 4]$."
+              ]
+            }
+          ],
+          "examples": [
+            {
+              "level": "Niveau 1 : Découverte",
+              "title": "Image directe et réciproque d'une fonction affine",
+              "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = 2x + 1$. Calculer $f(A)$ pour $A = [0, 3]$ et $f^{-1}(B)$ pour $B = [-1, 5]$.",
+              "target": "Les deux paquets $f(A)$ (côté arrivée) et $f^{-1}(B)$ (côté départ).",
+              "method": "Pour l'image directe, on calcule les valeurs aux bords (la fonction est croissante). Pour l'image réciproque, on résout une double inégalité.",
+              "calculations": [
+                "Image directe : $f$ est croissante car le coefficient $2$ est positif. Le plus petit résultat vient de $0$, le plus grand de $3$.",
+                "$f(0) = 1$ et $f(3) = 7$, donc $f(A) = [1, 7]$.",
+                "Image réciproque : on cherche les $x$ tels que $-1 \\leq 2x + 1 \\leq 5$.",
+                "On retire $1$ : $-2 \\leq 2x \\leq 4$. On divise par $2$ : $-1 \\leq x \\leq 2$."
+              ],
+              "reasoning": "L'image directe part de A et regarde où on arrive. L'image réciproque part de B et regarde d'où on vient.",
+              "result": "f(A) = [1, 7] \\quad \\text{et} \\quad f^{-1}(B) = [-1, 2]",
+              "validation": "$f(-1) = -1$ et $f(2) = 5$ sont bien aux bords de $B$, et $f(0) = 1 \\in B$ avec $0 \\in [-1, 2]$."
+            },
+            {
+              "level": "Niveau 2 : Intermédiaire",
+              "title": "Avec un ensemble fini",
+              "enonce": "Soit $f : \\{1,2,3,4,5\\} \\to \\{a,b,c,d\\}$ avec $f(1) = a$, $f(2) = a$, $f(3) = b$, $f(4) = c$, $f(5) = c$. Calculer $f(\\{1,2,4\\})$, $f^{-1}(\\{a,d\\})$ et $f^{-1}(\\{d\\})$.",
+              "target": "Trois paquets obtenus en suivant les flèches dans un sens ou dans l'autre.",
+              "method": "On dessine les flèches et on les suit.",
+              "calculations": [
+                "$f(\\{1,2,4\\})$ : $f(1) = a$, $f(2) = a$, $f(4) = c$. On obtient $\\{a, c\\}$ (le $a$ n'est écrit qu'une fois).",
+                "$f^{-1}(\\{a,d\\})$ : qui arrive sur $a$ ? $1$ et $2$. Qui arrive sur $d$ ? Personne. Donc $\\{1, 2\\}$.",
+                "$f^{-1}(\\{d\\})$ : personne n'arrive sur $d$, donc $\\emptyset$."
+              ],
+              "reasoning": "Une image réciproque peut être vide : ce n'est pas un problème, c'est simplement qu'aucune flèche n'arrive dans B.",
+              "result": "f(\\{1,2,4\\}) = \\{a, c\\},\\ f^{-1}(\\{a,d\\}) = \\{1, 2\\},\\ f^{-1}(\\{d\\}) = \\emptyset",
+              "validation": "$f^{-1}(F) = E$ : en prenant tout l'arrivée, on retrouve tous les éléments de départ."
+            },
+            {
+              "level": "Niveau 3 : Universitaire",
+              "title": "Les inclusions peuvent être strictes",
+              "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Avec $A = [0, 1]$ et $B = [-4, 4]$, montrer que $A \\subsetneq f^{-1}(f(A))$ et $f(f^{-1}(B)) \\subsetneq B$.",
+              "target": "Deux inclusions strictes, c'est-à-dire sans égalité.",
+              "method": "On calcule chaque ensemble étape par étape.",
+              "calculations": [
+                "$f(A) = f([0, 1]) = [0, 1]$.",
+                "$f^{-1}([0, 1]) = \\{x \\mid 0 \\leq x^2 \\leq 1\\} = [-1, 1]$, qui contient strictement $A = [0, 1]$.",
+                "$f^{-1}(B) = \\{x \\mid -4 \\leq x^2 \\leq 4\\} = [-2, 2]$.",
+                "$f([-2, 2]) = [0, 4]$, qui est strictement inclus dans $B = [-4, 4]$."
+              ],
+              "reasoning": "La première égalité échoue car $f$ n'est pas injective ($-x$ et $x$ ont la même image). La seconde échoue car $f$ n'est pas surjective (les négatifs ne sont pas atteints).",
+              "result": "A \\subsetneq f^{-1}(f(A)) \\quad \\text{et} \\quad f(f^{-1}(B)) \\subsetneq B",
+              "validation": "Test : $-1 \\in f^{-1}(f(A))$ mais $-1 \\notin A$. Et $-3 \\in B$ mais $-3$ n'est l'image de rien."
+            }
+          ],
+          "frequentErrors": [
+            {
+              "error": "Confondre $f^{-1}(B)$ (image réciproque) avec la fonction réciproque $f^{-1}$.",
+              "whyFalse": "L'image réciproque existe pour toute application : c'est un ensemble de points de départ. La fonction réciproque n'existe que si $f$ est bijective.",
+              "howToAvoid": "Regarde ce qu'il y a entre parenthèses : un ENSEMBLE $B$ (image réciproque) ou un ÉLÉMENT $y$ (fonction réciproque)."
+            },
+            {
+              "error": "Croire que $f(A \\cap A') = f(A) \\cap f(A')$ toujours.",
+              "whyFalse": "Avec $f(x) = x^2$, $A = [-2, -1]$ et $A' = [1, 2]$ : $A \\cap A' = \\emptyset$ mais $f(A) \\cap f(A') = [1, 4]$.",
+              "howToAvoid": "Retiens : seule l'inclusion $\\subseteq$ est sûre. L'égalité demande que $f$ soit injective."
+            },
+            {
+              "error": "Penser que l'image réciproque d'un ensemble non vide est toujours non vide.",
+              "whyFalse": "Si aucune flèche n'arrive dans $B$, alors $f^{-1}(B) = \\emptyset$. Exemple : $f(x) = x^2$ et $B = [-5, -1]$.",
+              "howToAvoid": "Demande-toi toujours : « est-ce que $B$ est atteint par $f$ ? »"
+            }
+          ],
+          "exercises": [
+            {
+              "id": "exo-1-c2b-1",
+              "level": "Facile",
+              "question": "Soit $f(x) = x + 5$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f([1, 3])$.",
+              "solution": "La fonction ajoute $5$, elle est croissante : $f(1) = 6$ et $f(3) = 8$. Donc $f([1, 3]) = [6, 8]$."
+            },
+            {
+              "id": "exo-1-c2b-2",
+              "level": "Facile",
+              "question": "Soit $f(x) = 3x$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f^{-1}([0, 6])$.",
+              "solution": "On cherche les $x$ tels que $0 \\leq 3x \\leq 6$. On divise par $3$ : $0 \\leq x \\leq 2$. Donc $f^{-1}([0, 6]) = [0, 2]$."
+            },
+            {
+              "id": "exo-1-c2b-3",
+              "level": "Intermédiaire",
+              "question": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f([-3, 2])$.",
+              "solution": "Le carré est minimal en $x = 0$ (qui est dans $[-3, 2]$) où il vaut $0$. Le plus grand carré est atteint au point le plus éloigné de $0$, c'est-à-dire $x = -3$, où il vaut $9$. Donc $f([-3, 2]) = [0, 9]$."
+            },
+            {
+              "id": "exo-1-c2b-4",
+              "level": "Intermédiaire",
+              "question": "Soit $f(x) = |x|$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f^{-1}(]1, 3[)$.",
+              "solution": "On cherche les $x$ tels que $1 < |x| < 3$. Soit $1 < x < 3$, soit $-3 < x < -1$. Donc $f^{-1}(]1, 3[) = ]-3, -1[ \\cup ]1, 3[$."
+            },
+            {
+              "id": "exo-1-c2b-5",
+              "level": "Difficile",
+              "question": "Montrer que $f(A \\cup A') = f(A) \\cup f(A')$ pour toute application $f : E \\to F$ et toutes parties $A, A'$ de $E$.",
+              "solution": "Soit $y \\in F$. $y \\in f(A \\cup A')$ équivaut à : il existe $x \\in A \\cup A'$ tel que $y = f(x)$. Cela équivaut à : (il existe $x \\in A$ tel que $y = f(x)$) OU (il existe $x \\in A'$ tel que $y = f(x)$), c'est-à-dire $y \\in f(A)$ ou $y \\in f(A')$, soit $y \\in f(A) \\cup f(A')$. Les deux ensembles ont les mêmes éléments : ils sont égaux."
+            },
+            {
+              "id": "exo-1-c2b-6",
+              "level": "Difficile",
+              "question": "Montrer que $f^{-1}(B \\cap B') = f^{-1}(B) \\cap f^{-1}(B')$ pour toutes parties $B, B'$ de $F$.",
+              "solution": "Soit $x \\in E$. $x \\in f^{-1}(B \\cap B')$ équivaut à $f(x) \\in B \\cap B'$, c'est-à-dire à $f(x) \\in B$ ET $f(x) \\in B'$, c'est-à-dire à $x \\in f^{-1}(B)$ ET $x \\in f^{-1}(B')$, soit $x \\in f^{-1}(B) \\cap f^{-1}(B')$."
+            }
+          ],
+          "summary": "• $f(A)$ : image directe = ce qu'on obtient en appliquant $f$ à tous les éléments de $A$ (sous-ensemble de $F$).<br>• $f^{-1}(B)$ : image réciproque = tous les éléments de $E$ dont l'image est dans $B$ (sous-ensemble de $E$).<br>• $f^{-1}(B)$ existe toujours, même si $f$ n'est pas bijective.<br>• Passent à l'union : $f(A \\cup A')$ et $f^{-1}(B \\cup B')$. $f^{-1}$ passe aussi à l'intersection.<br>• Inclusions : $f(A \\cap A') \\subseteq f(A) \\cap f(A')$, $A \\subseteq f^{-1}(f(A))$, $f(f^{-1}(B)) \\subseteq B$."
+        },
+        {
           id: "notion-1-c3",
-          title: "C.3 - Application Injective (Injection)",
+          title: "C.4 - Application Injective (Injection)",
           tag: "Injection",
           definition: {
             formal: "Une application $f : E \\to F$ est **injective** (ou est une **injection**) si deux éléments distincts de l'ensemble de départ ont toujours des images distinctes :<br>$$\\forall x_1, x_2 \\in E, \\quad x_1 \\ne x_2 \\implies f(x_1) \\ne f(x_2)$$<br>Par contraposée, la définition opérationnelle la plus utilisée pour les démonstrations est :<br>$$\\forall x_1, x_2 \\in E, \\quad f(x_1) = f(x_2) \\implies x_1 = x_2$$<br>De manière équivalente, $f$ est injective si et seulement si tout élément $y \\in F$ possède **au plus un antécédent** dans $E$ (c'est-à-dire 0 ou 1 antécédent).",
@@ -835,7 +980,7 @@ const chapter1Data = {
         },
         {
           id: "notion-1-c4",
-          title: "C.4 - Application Surjective (Surjection) — [POINT DE REPRISE]",
+          title: "C.5 - Application Surjective (Surjection) — [POINT DE REPRISE]",
           tag: "Surjection (Reprise de cours)",
           isCurrentFocus: true, // Marqueur visuel de reprise
           definition: {
@@ -984,7 +1129,7 @@ const chapter1Data = {
         },
         {
           id: "notion-1-c5",
-          title: "C.5 - Application Bijective (Bijection)",
+          title: "C.6 - Application Bijective (Bijection)",
           tag: "Bijection",
           definition: {
             formal: "Une application $f : E \\to F$ est **bijective** (ou est une **bijection**) si elle est à la fois **injective** et **surjective** :<br>$$\\forall y \\in F, \\quad \\exists ! x \\in E, \\quad y = f(x)$$<br>Cela signifie que tout élément $y$ de l'ensemble d'arrivée $F$ possède un **unique antécédent** $x$ dans l'ensemble de départ $E$.",
@@ -1121,7 +1266,7 @@ const chapter1Data = {
         },
         {
           id: "notion-1-c6",
-          title: "C.6 - Composition des Applications",
+          title: "C.7 - Composition des Applications",
           tag: "Composition",
           definition: {
             formal: "Soient trois ensembles $E, F, G$, et deux applications $f : E \\to F$ et $g : F \\to G$. La **composée** de $f$ par $g$, notée $g \\circ f$ (lire « $g$ rond $f$ »), est l'application de $E$ dans $G$ définie par :<br>$$\\forall x \\in E, \\quad (g \\circ f)(x) = g(f(x))$$<br>ATTENTION à l'ordre d'évaluation : $f$ est appliquée en premier, puis $g$ est appliquée au résultat.",
@@ -1264,7 +1409,7 @@ const chapter1Data = {
         },
         {
           id: "notion-1-c7",
-          title: "C.7 - Application Réciproque d'une Bijection",
+          title: "C.8 - Application Réciproque d'une Bijection",
           tag: "Application Réciproque",
           definition: {
             formal: "Soit $f : E \\to F$ une application **bijective**. L'**application réciproque** de $f$, notée $f^{-1}$ (lire « $f$ moins un »), est l'unique application de $F$ dans $E$ telle que :<br>$$\\forall y \\in F, \\quad \\forall x \\in E, \\quad f^{-1}(y) = x \\iff f(x) = y$$<br>Elle vérifie les relations fondamentales d'inversion :<br>$$f^{-1} \\circ f = \\text{id}_E \\quad \\text{et} \\quad f \\circ f^{-1} = \\text{id}_F$$",
@@ -3045,6 +3190,20 @@ const glossaryData = [
     formula: "f^{-1}(y) = x \\iff f(x) = y \\quad \\text{et} \\quad f^{-1} \\circ f = \\text{id}_E"
   },
   {
+    "id": "g-imagedirecte",
+    "term": "Image directe",
+    "category": "Chapitre 1 : Applications",
+    "definition": "Pour $A \\subseteq E$, l'image directe de $A$ par $f$ est l'ensemble des images des éléments de $A$ : $f(A) = \\{f(x) \\mid x \\in A\\}$. C'est une partie de $F$.",
+    "formula": "f(A) = \\{ f(x) \\mid x \\in A \\} = \\{ y \\in F \\mid \\exists x \\in A,\\ y = f(x) \\}"
+  },
+  {
+    "id": "g-imagereciproque",
+    "term": "Image réciproque",
+    "category": "Chapitre 1 : Applications",
+    "definition": "Pour $B \\subseteq F$, l'image réciproque de $B$ par $f$ est l'ensemble des éléments de $E$ dont l'image est dans $B$. C'est une partie de $E$, définie même si $f$ n'est pas bijective.",
+    "formula": "f^{-1}(B) = \\{ x \\in E \\mid f(x) \\in B \\}"
+  },
+  {
     id: "g-degre",
     term: "Degré d'un polynôme",
     category: "Chapitre 2 : Polynômes",
@@ -3181,7 +3340,31 @@ const quizzesData = {
         ],
         correctIndex: 2,
         explanation: "Pour qu'une application soit surjective, l'ensemble image $f(E)$ doit recouvrir tout $F$. Comme $\\text{Card}(f(E)) \\le \\text{Card}(E) = 4$, l'image ne peut contenir au plus que 4 éléments, elle ne pourra jamais recouvrir les 5 éléments de $F$."
-      }
+      },
+        {
+          "id": "q1-5",
+          "question": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Quelle est l'image réciproque $f^{-1}([1, 4])$ ?",
+          "options": [
+            "$[1, 2]$",
+            "$[-2, -1] \\cup [1, 2]$",
+            "$[-2, 2]$",
+            "$[1, 16]$"
+          ],
+          "correctIndex": 1,
+          "explanation": "On cherche les $x$ tels que $1 \\leq x^2 \\leq 4$, c'est-à-dire $1 \\leq |x| \\leq 2$. Donc $x \\in [1, 2]$ ou $x \\in [-2, -1]$."
+        },
+        {
+          "id": "q1-6",
+          "question": "Soit $f(x) = 2x + 1$ de $\\mathbb{R}$ dans $\\mathbb{R}$ et $A = [0, 3]$. Quelle est l'image directe $f(A)$ ?",
+          "options": [
+            "$[1, 7]$",
+            "$[0, 3]$",
+            "$[1, 6]$",
+            "$[2, 7]$"
+          ],
+          "correctIndex": 0,
+          "explanation": "$f$ est croissante : $f(0) = 1$ et $f(3) = 7$. Donc $f(A) = [1, 7]$."
+        }
     ]
   },
   // Mini-contrôle Chapitre 2 (Polynômes)
@@ -3849,8 +4032,41 @@ const beginnerGuides = {
       check: "Ligne par colonne : $2 \\times 3 + 1 \\times (-5) = 1$ ; $2 \\times (-1) + 1 \\times 2 = 0$ ; $5 \\times 3 + 3 \\times (-5) = 0$ ; $5 \\times (-1) + 3 \\times 2 = 1$. On retrouve $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$, la matrice identité."
     },
     tip: "Attention : $AB$ et $BA$ sont en général différents. L'ordre dans lequel on multiplie les matrices compte."
-  }
+  },
 
+  "notion-1-c2b": {
+    "analogy": "**Image directe** : tu éclaires un groupe d'élèves avec une lampe de poche et tu notes toutes les tables qui s'allument. **Image réciproque** : tu choisis un groupe de tables, et tu cherches tous les élèves assis à ces tables.",
+    "vocabulary": [
+      {
+        "term": "$f(A)$ (image directe)",
+        "meaning": "Tout ce qu'on obtient en appliquant $f$ aux éléments de $A$. C'est un paquet du côté ARRIVÉE."
+      },
+      {
+        "term": "$f^{-1}(B)$ (image réciproque)",
+        "meaning": "Tous les éléments de départ dont l'image est dans $B$. C'est un paquet du côté DÉPART."
+      },
+      {
+        "term": "Partie",
+        "meaning": "Un sous-ensemble : un petit paquet pris dans un ensemble plus grand."
+      }
+    ],
+    "steps": [
+      "Repère si on te donne un groupe de départ $A$ (alors on cherche $f(A)$) ou un groupe d'arrivée $B$ (alors on cherche $f^{-1}(B)$).",
+      "Pour $f(A)$ : calcule les images des éléments de $A$ (aux bords si la fonction est croissante).",
+      "Pour $f^{-1}(B)$ : écris la condition « $f(x) \\in B$ » et résous l'inégalité ou l'équation obtenue."
+    ],
+    "example": {
+      "enonce": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Calculer $f([1, 3])$ et $f^{-1}([4, 9])$.",
+      "solution": [
+        "Image directe : sur $[1, 3]$, la fonction carré est croissante. $f(1) = 1$ et $f(3) = 9$, donc $f([1, 3]) = [1, 9]$.",
+        "Image réciproque : on cherche les $x$ tels que $4 \\leq x^2 \\leq 9$, c'est-à-dire $2 \\leq |x| \\leq 3$.",
+        "Soit $2 \\leq x \\leq 3$, soit $-3 \\leq x \\leq -2$."
+      ],
+      "result": "f([1,3]) = [1, 9] \\quad \\text{et} \\quad f^{-1}([4,9]) = [-3, -2] \\cup [2, 3]",
+      "check": "Test : $x = -2{,}5$ donne $x^2 = 6{,}25 \\in [4, 9]$, donc $-2{,}5$ doit bien être dans $f^{-1}([4, 9])$. C'est le cas."
+    },
+    "tip": "N'oublie pas les valeurs négatives avec le carré : si $3$ convient, $-3$ convient aussi."
+  }
 };
 
 
@@ -3878,7 +4094,15 @@ const glossarySimple = {
   "g-viete": { simple: "Sans calculer les racines, on connaît tout de suite leur somme et leur produit grâce aux coefficients.", example: "Pour $x^2 - 5x + 6 = 0$ : $S = 5$ et $P = 6$. Les racines sont $2$ et $3$ (car $2 + 3 = 5$ et $2 \\times 3 = 6$)." },
   "g-signe-trinome": { simple: "Le trinôme a le signe de $a$ à l'extérieur des racines et le signe contraire entre les racines. Sans racine, il a toujours le signe de $a$.", example: "$x^2 - 5x + 6$ (racines $2$ et $3$, $a = 1 > 0$) est négatif entre $2$ et $3$. Test : en $x = 2{,}5$ on trouve $-0{,}25$, c'est bien négatif." },
   "g-matrice-prod": { simple: "On combine chaque ligne de la première matrice avec chaque colonne de la seconde : on multiplie terme à terme puis on additionne.", example: "$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\times \\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix}$ : première case $1 \\times 5 + 2 \\times 7 = 19$. On trouve $\\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}$." },
-  "g-matrice-det-inv": { simple: "Le déterminant $ad - bc$ dit si l'inverse existe (il doit être différent de $0$). L'inverse est la matrice qui « annule » $A$.", example: "$A = \\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\end{pmatrix}$ : $\\det(A) = 12 - 10 = 2$, donc $A$ est inversible." }
+  "g-matrice-det-inv": { simple: "Le déterminant $ad - bc$ dit si l'inverse existe (il doit être différent de $0$). L'inverse est la matrice qui « annule » $A$.", example: "$A = \\begin{pmatrix} 3 & 5 \\\\ 2 & 4 \\end{pmatrix}$ : $\\det(A) = 12 - 10 = 2$, donc $A$ est inversible." },
+  "g-imagedirecte": {
+    "simple": "Tu prends un groupe de départ, tu suis toutes ses flèches et tu notes où elles arrivent. Cette liste d'arrivées s'appelle l'image directe du groupe.",
+    "example": "$f(x) = 2x + 1$ et $A = [0, 3]$ : $f(A) = [1, 7]$."
+  },
+  "g-imagereciproque": {
+    "simple": "Tu prends un groupe d'arrivée et tu cherches tous ceux du départ dont la flèche tombe dedans. Cela marche même si la fonction n'est pas bijective, et le résultat peut être vide.",
+    "example": "$f(x) = x^2$ et $B = [1, 4]$ : $f^{-1}(B) = [-2, -1] \\cup [1, 2]$."
+  }
 };
 
 const quizSimple = {
@@ -3894,7 +4118,9 @@ const quizSimple = {
   "q4-1": "$\\Delta < 0$ signifie que la parabole ne coupe jamais l'axe horizontal. Elle reste donc entièrement d'un seul côté, et ce côté est donné par $a$ : positif si $a > 0$, négatif si $a < 0$.",
   "q4-2": "Pas besoin de trouver les racines : $S = -\\frac{b}{a} = -\\frac{-8}{2} = 4$ et $P = \\frac{c}{a} = \\frac{6}{2} = 3$. Vérification : les racines sont $1$ et $3$, leur somme fait $4$ et leur produit fait $3$. Attention au signe : $b = -8$ donc $-b = +8$.",
   "q5-1": "Déterminant = (haut-gauche × bas-droite) − (haut-droite × bas-gauche) $= 3 \\times 4 - 5 \\times 2 = 12 - 10 = 2$. Le piège classique est de faire une addition au lieu de la soustraction, ou de se tromper dans l'ordre.",
-  "q5-2": "Contre-exemple : $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$. On trouve $AB = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ mais $BA = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$. Ce n'est pas pareil. Contrairement aux nombres, l'ordre compte, même pour des matrices carrées."
+  "q5-2": "Contre-exemple : $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$. On trouve $AB = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ mais $BA = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$. Ce n'est pas pareil. Contrairement aux nombres, l'ordre compte, même pour des matrices carrées.",
+  "q1-5": "On cherche tous les nombres dont le carré tombe entre $1$ et $4$. Le carré de $1{,}5$ est $2{,}25$ : ça marche. Mais le carré de $-1{,}5$ aussi ! Il ne faut donc pas oublier les négatifs. La réponse $[1, 2]$ oublie les négatifs ; $[-2, 2]$ inclut $0$, dont le carré ($0$) n'est pas dans $[1, 4]$ ; $[1, 16]$ est l'image DIRECTE de $[1, 4]$, pas l'image réciproque.",
+  "q1-6": "On applique la machine aux deux bouts : $0 \\to 1$ et $3 \\to 7$. Comme la machine ne fait que monter, tout ce qui est entre les deux bouts donne des résultats entre $1$ et $7$. $[0, 3]$ est le groupe de DÉPART, pas son image. Les réponses $[1, 6]$ et $[2, 7]$ viennent d'une erreur de calcul à un bout."
 };
 
 
@@ -4003,6 +4229,183 @@ const exampleBank = {
     { t: "Produit de matrices : l'ordre compte", q: "Soit $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 3 & 0 \\\\ 1 & 4 \\end{pmatrix}$. Calculer $AB$ et $BA$.", s: ["$AB$ : première ligne $1 \\times 3 + 2 \\times 1 = 5$ et $1 \\times 0 + 2 \\times 4 = 8$ ; seconde ligne $0 \\times 3 + 1 \\times 1 = 1$ et $0 \\times 0 + 1 \\times 4 = 4$.", "$BA$ : première ligne $3 \\times 1 + 0 \\times 0 = 3$ et $3 \\times 2 + 0 \\times 1 = 6$ ; seconde ligne $1 \\times 1 + 4 \\times 0 = 1$ et $1 \\times 2 + 4 \\times 1 = 6$."], r: "AB = \\begin{pmatrix} 5 & 8 \\\\ 1 & 4 \\end{pmatrix} \\neq BA = \\begin{pmatrix} 3 & 6 \\\\ 1 & 6 \\end{pmatrix}" },
     { t: "Déterminant et inverse", q: "Calculer le déterminant et l'inverse de $A = \\begin{pmatrix} 4 & 3 \\\\ 1 & 1 \\end{pmatrix}$.", s: ["$\\det(A) = 4 \\times 1 - 3 \\times 1 = 1$, non nul : l'inverse existe.", "On échange $4$ et $1$, on change le signe de $3$ et de $1$, et on divise par $1$.", "Vérification : $4 \\times 1 + 3 \\times (-1) = 1$ et $4 \\times (-3) + 3 \\times 4 = 0$ : on retrouve la matrice identité."], r: "A^{-1} = \\begin{pmatrix} 1 & -3 \\\\ -1 & 4 \\end{pmatrix}" },
     { t: "Résoudre un système avec l'inverse", q: "Résoudre $2x + y = 5$ et $x + y = 3$ avec une matrice.", s: ["On écrit $AX = B$ avec $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et $B = \\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$.", "$\\det(A) = 2 - 1 = 1$, donc $A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.", "$X = A^{-1}B$ : $x = 1 \\times 5 - 1 \\times 3 = 2$ et $y = -5 + 2 \\times 3 = 1$.", "Vérification : $2 \\times 2 + 1 = 5$ et $2 + 1 = 3$."], r: "x = 2,\\ y = 1" }
+  ],
+
+  "notion-1-c2b": [
+    {
+      "t": "Image directe d'une fonction affine",
+      "q": "Soit $f(x) = 3x - 1$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Calculer $f([0, 2])$.",
+      "s": [
+        "$f$ est croissante (coefficient $3 > 0$).",
+        "$f(0) = -1$ et $f(2) = 5$."
+      ],
+      "r": "f([0,2]) = [-1, 5]"
+    },
+    {
+      "t": "Image réciproque : avec ou sans solution",
+      "q": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Calculer $f^{-1}([0, 4])$ et $f^{-1}([-5, -1])$.",
+      "s": [
+        "Pour $[0, 4]$ : $0 \\leq x^2 \\leq 4$ donne $|x| \\leq 2$, donc $x \\in [-2, 2]$.",
+        "Pour $[-5, -1]$ : il faudrait $x^2 \\leq -1$, ce qui est impossible car un carré n'est jamais négatif."
+      ],
+      "r": "f^{-1}([0,4]) = [-2, 2] \\text{ ; } f^{-1}([-5,-1]) = \\emptyset"
+    },
+    {
+      "t": "Avec un schéma de flèches",
+      "q": "Soit $f : \\{1,2,3,4\\} \\to \\{a,b,c\\}$ avec $f(1) = a$, $f(2) = a$, $f(3) = b$, $f(4) = b$. Calculer $f(\\{1,2\\})$, $f^{-1}(\\{a\\})$ et $f^{-1}(\\{c\\})$.",
+      "s": [
+        "$f(\\{1,2\\}) = \\{f(1), f(2)\\} = \\{a\\}$ (le $a$ n'est écrit qu'une fois).",
+        "Qui arrive sur $a$ ? $1$ et $2$ : $f^{-1}(\\{a\\}) = \\{1, 2\\}$.",
+        "Personne n'arrive sur $c$ : $f^{-1}(\\{c\\}) = \\emptyset$."
+      ],
+      "r": "\\{a\\} \\text{ ; } \\{1,2\\} \\text{ ; } \\emptyset"
+    },
+    {
+      "t": "Vrai ou faux : f⁻¹(B) existe seulement si f est bijective",
+      "q": "Vrai ou faux ? « On ne peut parler de $f^{-1}(B)$ que si $f$ est bijective. » Justifier avec un exemple.",
+      "s": [
+        "C'est faux : l'image réciproque d'une partie existe pour toute application.",
+        "Exemple : $f(x) = x^2$ n'est pas bijective de $\\mathbb{R}$ dans $\\mathbb{R}$, pourtant $f^{-1}([1, 4]) = [-2, -1] \\cup [1, 2]$ est bien défini."
+      ],
+      "r": "\\text{Faux}"
+    }
+  ]
+};
+
+
+// --- js/data/scratch.js ---
+// Explications « depuis zéro » : pour quelqu'un qui n'a jamais fait de maths
+
+const scratchBank = {
+  "notion-1-a1": [
+    "En maths, on a souvent besoin de parler d'un groupe de choses : les élèves de ta classe, les téléphones de ta famille, les nombres pairs. Ce groupe s'appelle un **ensemble**.",
+    "Chaque chose du groupe s'appelle un **élément**. On écrit le groupe entre accolades : $\\{a, b, c\\}$. L'ordre n'a pas d'importance, et on ne répète jamais un élément.",
+    "Le symbole $\\in$ se lit « appartient à » ou « est dans ». Si Awa est dans la classe, on écrit : Awa $\\in$ classe.",
+    "Si tous les éléments d'un petit groupe sont aussi dans un grand groupe, on dit que le petit est **inclus** dans le grand, avec le symbole $\\subset$. Les filles de la classe sont incluses dans la classe.",
+    "Il existe un groupe où il n'y a personne : l'**ensemble vide**, noté $\\emptyset$. Et on peut lister tous les petits groupes possibles qu'on peut former avec les éléments d'un ensemble : c'est l'**ensemble des parties**."
+  ],
+  "notion-1-a2": [
+    "Imagine deux groupes WhatsApp : « Foot » et « Théâtre ». Certaines personnes sont dans un seul groupe, d'autres dans les deux.",
+    "**Union** ($\\cup$) : tous ceux qui sont dans au moins un des deux groupes. Pense au mot « ou ».",
+    "**Intersection** ($\\cap$) : seulement ceux qui sont dans les deux groupes en même temps. Pense au mot « et ».",
+    "**Différence** : ceux du premier groupe qui ne sont pas dans le second. **Complémentaire** : tous ceux qui ne sont pas dans le groupe, par rapport à l'ensemble de référence (tout le monde).",
+    "**Produit cartésien** : on fabrique tous les couples possibles en prenant un élément dans chaque groupe, comme associer chaque plat d'un menu avec chaque boisson. L'ordre compte : (riz, jus) n'est pas (jus, riz)."
+  ],
+  "notion-1-b1": [
+    "Une **relation**, c'est une manière de dire que deux choses sont liées : « Moussa est plus grand que Awa », « 6 est un multiple de 3 », « Awa a le même âge que Fatou ».",
+    "Pour étudier une relation, on se pose trois questions simples.",
+    "1) **Réflexive** : est-ce que chaque élément est lié à lui-même ? (« avoir le même âge que » : oui, j'ai le même âge que moi.)",
+    "2) **Symétrique** : si A est lié à B, est-ce que B est lié à A ? (« avoir le même âge » : oui. « être plus grand que » : non.)",
+    "3) **Transitive** : si A est lié à B et B est lié à C, est-ce que A est lié à C ? (« être plus grand que » : oui, c'est un effet de chaîne.)",
+    "Quand les trois réponses sont oui, c'est une **relation d'équivalence** : elle range tout le monde dans des paquets de « pareils », qu'on appelle des **classes**."
+  ],
+  "notion-1-c1": [
+    "Une **application**, c'est une règle qui, à chaque élément d'un premier groupe (le **départ**), associe **un seul** élément d'un second groupe (l'**arrivée**). Exemple : à chaque élève, on associe son numéro de table.",
+    "Deux règles à retenir : personne ne reste sans flèche, et personne n'a deux flèches.",
+    "Si un élève est assis à la table 4, on dit que 4 est l'**image** de l'élève, et que l'élève est un **antécédent** de 4. Plusieurs élèves peuvent partager la même table : ce n'est pas un problème.",
+    "On écrit $f(x)$ pour « l'image de $x$ ». Si $f(x) = 2x + 1$, alors $f(3) = 2 \\times 3 + 1 = 7$."
+  ],
+  "notion-1-c2": [
+    "Imagine une machine à calculer qui accepte tous les nombres. Une **restriction**, c'est décider de ne lui donner que certains nombres (par exemple seulement les positifs). La machine ne change pas : on réduit simplement ce qu'on lui donne.",
+    "Pourquoi faire ça ? Parfois, avec moins de nombres, la machine devient plus « propre » : elle ne donne plus deux fois la même réponse.",
+    "Un **prolongement**, c'est l'inverse : on étend la machine pour qu'elle accepte plus de nombres, en gardant les mêmes résultats sur les anciens."
+  ],
+  "notion-1-c2b": [
+    "Reprenons l'idée des flèches entre deux groupes : le départ (on l'appelle $E$) et l'arrivée (on l'appelle $F$).",
+    "**Image directe** : tu choisis un groupe $A$ au départ. Tu suis toutes les flèches qui partent de $A$, et tu notes tous les points d'arrivée touchés. Ce paquet de points s'appelle $f(A)$. Question à se poser : « où vont atterrir les éléments de $A$ ? »",
+    "**Image réciproque** : tu choisis un groupe $B$ à l'arrivée. Tu cherches tous les points de départ dont la flèche tombe dans $B$. Ce paquet s'appelle $f^{-1}(B)$. Question à se poser : « qui arrive dans $B$ ? »",
+    "Exemple concret : à chaque élève on associe sa note. L'image directe d'un groupe d'élèves, c'est l'ensemble de leurs notes. L'image réciproque de « notes supérieures ou égales à 10 », c'est l'ensemble des élèves qui ont la moyenne.",
+    "Attention : $f^{-1}(B)$ ne demande pas que $f$ soit bijective. C'est simplement un paquet d'éléments de départ, qui peut même être vide."
+  ],
+  "notion-1-c3": [
+    "Reprenons les élèves et les tables. **Injective** veut dire : chaque élève a sa propre table, jamais deux élèves à la même table.",
+    "Autrement dit : si deux éléments de départ sont différents, leurs images sont forcément différentes.",
+    "Pour prouver qu'une application est injective : on suppose que deux éléments ont la même image, et on montre qu'ils sont en fait identiques.",
+    "Pour prouver qu'elle ne l'est pas : on trouve un seul exemple de deux éléments différents qui ont la même image."
+  ],
+  "notion-1-c4": [
+    "**Surjective** veut dire : toutes les tables sont occupées. Aucune table d'arrivée ne reste vide.",
+    "Autrement dit : chaque élément de l'arrivée reçoit au moins une flèche.",
+    "Pour prouver : on prend un élément $y$ de l'arrivée au hasard, et on cherche s'il existe un $x$ tel que $f(x) = y$. Si on en trouve toujours un, c'est surjectif.",
+    "Pour retenir : injective = pas de doublon au départ. Surjective = pas de case vide à l'arrivée."
+  ],
+  "notion-1-c5": [
+    "**Bijective** = injective ET surjective. Chaque élève a sa propre table, et chaque table est occupée par exactement un élève.",
+    "C'est un mariage parfait entre les deux groupes : personne n'est seul, personne n'est en double.",
+    "Cela permet de « revenir en arrière » : à partir d'une table, on retrouve sans hésiter l'élève qui y est assis.",
+    "Si les deux groupes sont finis, ils ont forcément le même nombre d'éléments."
+  ],
+  "notion-1-c6": [
+    "**Composer**, c'est enchaîner deux machines : le résultat de la première devient l'entrée de la seconde. Comme pour un jus : tu presses d'abord les fruits (machine 1), puis tu ajoutes le sucre (machine 2).",
+    "On note $g \\circ f$ : on commence par $f$ (celle de droite), puis on applique $g$.",
+    "L'ordre est important : mettre ses chaussettes puis ses chaussures n'est pas la même chose que l'inverse.",
+    "Pour calculer : dans la formule de $g$, remplace $x$ par le résultat de $f(x)$."
+  ],
+  "notion-1-c7": [
+    "L'**application réciproque**, c'est le bouton « annuler » : si $f$ envoie $x$ vers $y$, la réciproque renvoie $y$ vers $x$.",
+    "Elle n'existe que si $f$ est bijective. Sinon, on ne saurait pas d'où l'on vient (deux départs pour une même arrivée), ou il y aurait des arrivées sans retour possible.",
+    "Pour la trouver : écris $y = f(x)$, puis isole $x$ en fonction de $y$.",
+    "Attention : $f^{-1}$ ne veut pas dire « un divisé par $f$ »."
+  ],
+  "notion-2-a1": [
+    "Un **polynôme**, c'est une expression avec des $x$ élevés à des puissances ($x$, $x^2$, $x^3$...), chacun multiplié par un nombre, le tout additionné. Exemple : $3x^2 + 5x - 7$.",
+    "Le nombre qui est devant chaque puissance de $x$ s'appelle un **coefficient**.",
+    "Le **degré**, c'est la plus grande puissance de $x$ : ici, $2$.",
+    "Deux polynômes sont égaux si, puissance par puissance, ils ont les mêmes coefficients : on compare les $x^2$ avec les $x^2$, les $x$ avec les $x$, et les nombres seuls entre eux."
+  ],
+  "notion-2-b1": [
+    "**Développer** : supprimer les parenthèses en multipliant. $3(x + 2)$ devient $3x + 6$.",
+    "**Factoriser** : faire le chemin inverse, remettre des parenthèses en sortant ce qui est commun. $3x + 6$ devient $3(x + 2)$.",
+    "Trois formules à connaître par cœur, qui font gagner un temps énorme : $(a + b)^2 = a^2 + 2ab + b^2$ ; $(a - b)^2 = a^2 - 2ab + b^2$ ; $(a - b)(a + b) = a^2 - b^2$.",
+    "Méthode pour factoriser : cherche d'abord ce qui est commun à tous les termes ; sinon, regarde si une des trois formules est cachée ; sinon, essaie de regrouper les termes deux par deux."
+  ],
+  "notion-2-c1": [
+    "Une **racine** d'un polynôme est un nombre qui, mis à la place de $x$, donne $0$. Exemple : $2$ est racine de $x^2 - 4$, car $2^2 - 4 = 0$.",
+    "Pourquoi c'est utile ? Si $a$ est une racine, on peut sortir le facteur $(x - a)$ du polynôme.",
+    "Pour trouver une racine : teste des petits nombres ($1$, $-1$, $2$, $-2$...) jusqu'à tomber sur $0$.",
+    "Ensuite, on divise (avec le tableau de Horner par exemple) pour trouver ce qui reste du polynôme, et on continue."
+  ],
+  "notion-2-c2": [
+    "Tu sais que $17 = 5 \\times 3 + 2$ : on divise $17$ par $5$, le quotient est $3$ et le reste est $2$.",
+    "Avec les polynômes, c'est pareil : $A = B \\times Q + R$, où $R$ est « plus petit » que $B$ (son degré est strictement plus petit).",
+    "Pour diviser : regarde seulement les termes de plus haut degré, trouve par quoi multiplier $B$ pour les faire disparaître, soustrais, puis recommence.",
+    "Raccourci : le reste de la division par $(x - a)$ est tout simplement $A(a)$."
+  ],
+  "notion-3-a1": [
+    "Une **équation**, c'est une égalité avec un nombre caché $x$ qu'on doit retrouver. « Je pense à un nombre, je le multiplie par $3$ et j'ajoute $2$, j'obtiens $11$ » devient $3x + 2 = 11$.",
+    "Règle d'or : ce qu'on fait d'un côté du signe $=$, on le fait de l'autre. C'est comme une balance qui doit rester en équilibre.",
+    "Étapes : 1) enlever les parenthèses ; 2) mettre les $x$ d'un côté et les nombres de l'autre ; 3) diviser par le nombre qui est devant $x$.",
+    "Vérifie toujours en remplaçant $x$ par ta réponse."
+  ],
+  "notion-3-b1": [
+    "Une **inéquation** compare au lieu d'égaler : « le prix doit être inférieur à $5000$ FCFA ».",
+    "Symboles : $<$ plus petit que, $>$ plus grand que, $\\leq$ plus petit ou égal à, $\\geq$ plus grand ou égal à.",
+    "On résout comme une équation, avec une seule exception : si tu multiplies ou divises par un nombre **négatif**, tu retournes le signe.",
+    "La réponse s'écrit sous forme d'**intervalle** : $]-\\infty, 3[$ veut dire « tous les nombres plus petits que $3$ ». Un crochet tourné vers le nombre (fermé) l'inclut, un crochet tourné vers l'extérieur (ouvert) l'exclut."
+  ],
+  "notion-4-a1": [
+    "Une équation du second degré contient un $x^2$ : $ax^2 + bx + c = 0$. On ne peut plus simplement isoler $x$.",
+    "On utilise une méthode en deux temps. D'abord on calcule le **discriminant** : $\\Delta = b^2 - 4ac$.",
+    "Puis on regarde son signe : $\\Delta > 0$ : deux solutions ; $\\Delta = 0$ : une solution ; $\\Delta < 0$ : aucune solution dans les réels.",
+    "S'il y a des solutions : $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$. Le signe $\\pm$ veut dire : une solution avec $+$, une autre avec $-$."
+  ],
+  "notion-4-b1": [
+    "La courbe de $ax^2 + bx + c$ est une **parabole** : une cuvette tournée vers le haut si $a > 0$, vers le bas si $a < 0$.",
+    "Pour savoir quand l'expression est positive ou négative, on trouve où la parabole coupe l'axe horizontal : ce sont les racines.",
+    "Règle : à l'extérieur des racines, le signe est celui de $a$ ; entre les racines, c'est le signe contraire.",
+    "S'il n'y a pas de racine ($\\Delta < 0$), le signe est toujours celui de $a$."
+  ],
+  "notion-5-a1": [
+    "Une **matrice** est un tableau de nombres rangés en lignes (horizontales) et en colonnes (verticales), comme un tableau de notes.",
+    "On dit qu'elle est de dimension $n \\times p$ : $n$ lignes et $p$ colonnes. Les lignes d'abord !",
+    "Additionner deux matrices : case par case, mais seulement si elles ont la même dimension. Multiplier par un nombre : on multiplie chaque case.",
+    "La **transposée** échange lignes et colonnes. La matrice **identité** a des $1$ sur la diagonale et des $0$ ailleurs : elle joue le rôle du nombre $1$."
+  ],
+  "notion-5-b1": [
+    "Multiplier deux matrices ne se fait pas case par case. On combine chaque **ligne** de la première avec chaque **colonne** de la seconde : on multiplie terme à terme, puis on additionne.",
+    "Cela ne marche que si le nombre de colonnes de la première est égal au nombre de lignes de la seconde.",
+    "Contrairement aux nombres, $AB$ et $BA$ sont en général différents.",
+    "Le **déterminant** de $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ est $ad - bc$. S'il est différent de $0$, la matrice a un inverse (celle qui « annule » la matrice)."
   ]
 };
 
@@ -4854,6 +5257,7 @@ class MatrixCalculator {
 
 
 
+
 class CourseViewer {
   constructor(containerId, progressTracker, onNavigate) {
     this.container = document.getElementById(containerId);
@@ -4924,6 +5328,16 @@ class CourseViewer {
             </div>
           </div>
         </section>
+
+        ${(typeof scratchBank !== 'undefined' && scratchBank[n.id]) ? `
+        <!-- COMPRENDRE DEPUIS ZÉRO -->
+        <section class="pedagogical-step step-scratch" id="step-scratch">
+          <div class="step-badge"><span class="step-num"><i class="fas fa-lightbulb"></i></span> Comprendre depuis zéro</div>
+          <div class="step-card">
+            <p class="scratch-intro">Ici, on explique comme si tu n'avais jamais fait de maths. Prends ton temps, lis tranquillement.</p>
+            ${scratchBank[n.id].map(t => `<p class="scratch-p">${t}</p>`).join('')}
+          </div>
+        </section>` : ''}
 
         ${(typeof beginnerGuides !== 'undefined' && beginnerGuides[n.id]) ? (() => { const g = beginnerGuides[n.id]; return `
         <!-- POUR BIEN DÉMARRER (sans jargon) -->

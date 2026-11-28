@@ -102,5 +102,45 @@ export const exampleBank = {
     { t: "Produit de matrices : l'ordre compte", q: "Soit $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 3 & 0 \\\\ 1 & 4 \\end{pmatrix}$. Calculer $AB$ et $BA$.", s: ["$AB$ : première ligne $1 \\times 3 + 2 \\times 1 = 5$ et $1 \\times 0 + 2 \\times 4 = 8$ ; seconde ligne $0 \\times 3 + 1 \\times 1 = 1$ et $0 \\times 0 + 1 \\times 4 = 4$.", "$BA$ : première ligne $3 \\times 1 + 0 \\times 0 = 3$ et $3 \\times 2 + 0 \\times 1 = 6$ ; seconde ligne $1 \\times 1 + 4 \\times 0 = 1$ et $1 \\times 2 + 4 \\times 1 = 6$."], r: "AB = \\begin{pmatrix} 5 & 8 \\\\ 1 & 4 \\end{pmatrix} \\neq BA = \\begin{pmatrix} 3 & 6 \\\\ 1 & 6 \\end{pmatrix}" },
     { t: "Déterminant et inverse", q: "Calculer le déterminant et l'inverse de $A = \\begin{pmatrix} 4 & 3 \\\\ 1 & 1 \\end{pmatrix}$.", s: ["$\\det(A) = 4 \\times 1 - 3 \\times 1 = 1$, non nul : l'inverse existe.", "On échange $4$ et $1$, on change le signe de $3$ et de $1$, et on divise par $1$.", "Vérification : $4 \\times 1 + 3 \\times (-1) = 1$ et $4 \\times (-3) + 3 \\times 4 = 0$ : on retrouve la matrice identité."], r: "A^{-1} = \\begin{pmatrix} 1 & -3 \\\\ -1 & 4 \\end{pmatrix}" },
     { t: "Résoudre un système avec l'inverse", q: "Résoudre $2x + y = 5$ et $x + y = 3$ avec une matrice.", s: ["On écrit $AX = B$ avec $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et $B = \\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$.", "$\\det(A) = 2 - 1 = 1$, donc $A^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.", "$X = A^{-1}B$ : $x = 1 \\times 5 - 1 \\times 3 = 2$ et $y = -5 + 2 \\times 3 = 1$.", "Vérification : $2 \\times 2 + 1 = 5$ et $2 + 1 = 3$."], r: "x = 2,\\ y = 1" }
+  ],
+
+  "notion-1-c2b": [
+    {
+      "t": "Image directe d'une fonction affine",
+      "q": "Soit $f(x) = 3x - 1$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Calculer $f([0, 2])$.",
+      "s": [
+        "$f$ est croissante (coefficient $3 > 0$).",
+        "$f(0) = -1$ et $f(2) = 5$."
+      ],
+      "r": "f([0,2]) = [-1, 5]"
+    },
+    {
+      "t": "Image réciproque : avec ou sans solution",
+      "q": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Calculer $f^{-1}([0, 4])$ et $f^{-1}([-5, -1])$.",
+      "s": [
+        "Pour $[0, 4]$ : $0 \\leq x^2 \\leq 4$ donne $|x| \\leq 2$, donc $x \\in [-2, 2]$.",
+        "Pour $[-5, -1]$ : il faudrait $x^2 \\leq -1$, ce qui est impossible car un carré n'est jamais négatif."
+      ],
+      "r": "f^{-1}([0,4]) = [-2, 2] \\text{ ; } f^{-1}([-5,-1]) = \\emptyset"
+    },
+    {
+      "t": "Avec un schéma de flèches",
+      "q": "Soit $f : \\{1,2,3,4\\} \\to \\{a,b,c\\}$ avec $f(1) = a$, $f(2) = a$, $f(3) = b$, $f(4) = b$. Calculer $f(\\{1,2\\})$, $f^{-1}(\\{a\\})$ et $f^{-1}(\\{c\\})$.",
+      "s": [
+        "$f(\\{1,2\\}) = \\{f(1), f(2)\\} = \\{a\\}$ (le $a$ n'est écrit qu'une fois).",
+        "Qui arrive sur $a$ ? $1$ et $2$ : $f^{-1}(\\{a\\}) = \\{1, 2\\}$.",
+        "Personne n'arrive sur $c$ : $f^{-1}(\\{c\\}) = \\emptyset$."
+      ],
+      "r": "\\{a\\} \\text{ ; } \\{1,2\\} \\text{ ; } \\emptyset"
+    },
+    {
+      "t": "Vrai ou faux : f⁻¹(B) existe seulement si f est bijective",
+      "q": "Vrai ou faux ? « On ne peut parler de $f^{-1}(B)$ que si $f$ est bijective. » Justifier avec un exemple.",
+      "s": [
+        "C'est faux : l'image réciproque d'une partie existe pour toute application.",
+        "Exemple : $f(x) = x^2$ n'est pas bijective de $\\mathbb{R}$ dans $\\mathbb{R}$, pourtant $f^{-1}([1, 4]) = [-2, -1] \\cup [1, 2]$ est bien défini."
+      ],
+      "r": "\\text{Faux}"
+    }
   ]
 };

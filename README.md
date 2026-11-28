@@ -37,8 +37,8 @@ Votre état d'avancement a été pré-enregistré dans l'application :
   - Généralités, ensemble de départ/arrivée, images et antécédents : validé.
   - Restriction et prolongement : validé.
   - Application injective : validé.
-  - **Application surjective (C.4)** : **Point de reprise actif** marqué dans l'application avec un bouton direct sur le tableau de bord.
-  - **Application bijective (C.5)**, Composition (C.6) et Réciproque (C.7) : notions prêtes pour la suite immédiate de votre apprentissage.
+  - **Application surjective (C.5)** : **Point de reprise actif** marqué dans l'application avec un bouton direct sur le tableau de bord.
+  - **Application bijective (C.6)**, Composition (C.7) et Réciproque (C.8) : notions prêtes pour la suite immédiate de votre apprentissage.
 
 ---
 
