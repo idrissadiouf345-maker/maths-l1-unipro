@@ -4,6 +4,7 @@ import { SagittalDiagram } from "./sagittalDiagram.js";
 import { QuadraticExplorer } from "./quadraticExplorer.js";
 import { MatrixCalculator } from "./matrixCalculator.js";
 import { beginnerGuides } from "../data/beginner.js";
+import { exampleBank } from "../data/examples.js";
 
 export class CourseViewer {
   constructor(containerId, progressTracker, onNavigate) {
@@ -96,6 +97,25 @@ export class CourseViewer {
             <p class="beginner-tip"><i class="fas fa-exclamation-circle"></i> ${g.tip}</p>
           </div>
         </section>`; })() : ''}
+
+        ${(typeof exampleBank !== 'undefined' && exampleBank[n.id]) ? `
+        <!-- EXERCICES TYPES CORRIGÉS -->
+        <section class="pedagogical-step step-typed" id="step-typed">
+          <div class="step-badge"><span class="step-num"><i class="fas fa-clipboard-list"></i></span> Exercices types corrigés (comme en devoir)</div>
+          <div class="step-card">
+            <p class="typed-intro">Voici les modèles d'exercices que tu peux rencontrer en devoir. Essaie d'abord seul(e), puis ouvre la correction.</p>
+            ${exampleBank[n.id].map((ex, i) => `
+              <div class="typed-ex">
+                <h4 class="typed-title"><span class="typed-num">${i + 1}</span> ${ex.t}</h4>
+                <p class="typed-q"><strong>Énoncé :</strong> ${ex.q}</p>
+                <details class="typed-sol">
+                  <summary>Voir la correction pas à pas</summary>
+                  <ol>${ex.s.map(t => `<li>${t}</li>`).join('')}</ol>
+                  <div class="typed-res"><strong>Réponse :</strong> $$${ex.r}$$</div>
+                </details>
+              </div>`).join('')}
+          </div>
+        </section>` : ''}
 
         <!-- 2. EXPLICATION INTUITIVE -->
         <section class="pedagogical-step step-intuition" id="step-2">
