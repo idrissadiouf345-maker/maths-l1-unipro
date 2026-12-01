@@ -79,7 +79,7 @@ export class ProgressTracker {
   }
 
   getResumePoint() {
-    return this.data.currentResumePoint || "notion-1-c4";
+    return this.data.currentResumePoint || "notion-1-a1";
   }
 
   setTheme(theme) {

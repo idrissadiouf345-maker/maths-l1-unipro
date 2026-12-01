@@ -4492,7 +4492,7 @@ class ProgressTracker {
   }
 
   getResumePoint() {
-    return this.data.currentResumePoint || "notion-1-c4";
+    return this.data.currentResumePoint || "notion-1-a1";
   }
 
   setTheme(theme) {
@@ -5879,7 +5879,7 @@ class MathPlatformApp {
     this.progressTracker = new ProgressTracker();
     this.currentView = "dashboard"; // "dashboard", "course", "glossary", "tools", "quiz"
     this.currentChapterId = "chapitre-1";
-    this.currentNotionId = "notion-1-c4"; // Reprise directe à la Surjection !
+    this.currentNotionId = this.progressTracker.getResumePoint(); // Point de reprise PERSONNEL de chaque élève
 
     this.courseViewer = new CourseViewer("course-content-area", this.progressTracker, (id) => this.navigateToNotion(id));
     this.quizEngine = new QuizEngine("quiz-content-area", this.progressTracker);
@@ -6127,12 +6127,14 @@ class MathPlatformApp {
         const chId = btn.dataset.ch;
         const targetCh = this.chapters.find(c => c.id === chId);
         const firstNotion = targetCh.parts[0].notions[0];
-        // Si c'est le chapitre 1, ouvrir la surjection en priorité
-        if (chId === "chapitre-1") {
-          this.navigateToNotion("notion-1-c4");
-        } else {
-          this.navigateToNotion(firstNotion.id);
-        }
+        // Chaque élève reprend là où IL s'est arrêté : son point de reprise s'il est dans ce chapitre,
+        // sinon la première notion non terminée, sinon la première notion
+        const notionsOfCh = targetCh.parts.flatMap(p => p.notions);
+        const resumeId = this.progressTracker.getResumePoint();
+        const target = notionsOfCh.find(n => n.id === resumeId)
+          || notionsOfCh.find(n => !this.progressTracker.isNotionCompleted(n.id))
+          || firstNotion;
+        this.navigateToNotion(target.id);
       };
     });
 
