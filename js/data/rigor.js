@@ -85,6 +85,11 @@ export const rigorTools = {
   "t": "La méthode du professeur pour l'injectivité (6 étapes)",
   "b": "1) Écrire « Soient $x, x'$ tels que $f(x) = f(x')$ ». 2) Écrire l'égalité des deux expressions et faire disparaître les fractions (produit en croix). 3) Tout passer d'un côté pour obtenir « $= 0$ ». 4) Factoriser : sortir le facteur $(x - x')$. 5) Utiliser le produit nul : un facteur vaut $0$ ou l'autre. 6) Regarder le second facteur : s'il ne peut s'annuler que si $x = x'$, la fonction est injective ; s'il peut s'annuler avec $x \\neq x'$, elle ne l'est pas, et on donne un contre-exemple.",
   "e": "$f(x) = \\dfrac{2x}{x^2 + 1}$ donne $(x - x')(1 - xx') = 0$ ; comme $xx' = 1$ est possible avec $x \\neq x'$, $f$ n'est pas injective."
+ },
+ "T18": {
+  "t": "Relations sur des couples : la méthode en 5 étapes",
+  "b": "1) Recopier la définition de $(x, y) \\, R \\, (x', y')$ pour les couples qu'on utilise. 2) Tester les propriétés une par une (réflexive, symétrique, antisymétrique, transitive). 3) Pour la transitivité, numéroter les hypothèses ① $(x, y) \\, R \\, (x', y')$ et ② $(x', y') \\, R \\, (x'', y'')$, puis les combiner (addition, multiplication, enchaînement d'inégalités) pour obtenir $(x, y) \\, R \\, (x'', y'')$. 4) Pour montrer qu'une propriété est FAUSSE, donner un contre-exemple avec des nombres. 5) Conclure : équivalence (réflexive + symétrique + transitive), ordre (réflexive + antisymétrique + transitive), ou ni l'un ni l'autre. Ordre total : deux couples quelconques sont toujours comparables.",
+  "e": "Pour $(x, y) \\, R \\, (x', y') \\iff x \\leq x' \\text{ et } y \\leq y'$ : $(1, 0)$ et $(0, 1)$ ne sont pas comparables, donc l'ordre n'est pas total."
  }
 };
 
@@ -285,6 +290,7 @@ export const rigorBank = {
  },
  "notion-1-b1": {
   "tools": [
+   "T18",
    "T1",
    "T2",
    "T5",
@@ -406,6 +412,180 @@ export const rigorBank = {
      ]
     ],
     "c": "$R$ est une relation d'équivalence, et la classe de $(0, 0)$ est la diagonale $\\{(x, x) \\mid x \\in \\mathbb{R}\\}$. (Exercice classique du même style que celui de ton tableau.)"
+   },
+   {
+    "t": "Relation d'ordre sur les couples (ordre produit)",
+    "q": "Sur $\\mathbb{R}^2$, on pose $(x, y) \\, R \\, (x', y') \\iff x \\leq x' \\text{ et } y \\leq y'$. Montrer que $R$ est une relation d'ordre. Est-elle totale ?",
+    "lines": [
+     [
+      "Réflexivité : $x \\leq x$ et $y \\leq y$, donc $(x, y) \\, R \\, (x, y)$.",
+      "Un couple est toujours comparable à lui-même."
+     ],
+     [
+      "Antisymétrie : on suppose ① $(x, y) \\, R \\, (x', y')$ et ② $(x', y') \\, R \\, (x, y)$.",
+      "On numérote les deux hypothèses."
+     ],
+     [
+      "① donne $x \\leq x'$ et $y \\leq y'$ ; ② donne $x' \\leq x$ et $y' \\leq y$.",
+      "On écrit ce que chaque hypothèse signifie."
+     ],
+     [
+      "Donc $x = x'$ et $y = y'$, c'est-à-dire $(x, y) = (x', y')$.",
+      "Si $x \\leq x'$ et $x' \\leq x$ alors $x = x'$ ; de même pour $y$."
+     ],
+     [
+      "Transitivité : si ① $(x, y) \\, R \\, (x', y')$ et ② $(x', y') \\, R \\, (x'', y'')$, alors $x \\leq x' \\leq x''$ et $y \\leq y' \\leq y''$.",
+      "On enchaîne les inégalités."
+     ],
+     [
+      "Donc $x \\leq x''$ et $y \\leq y''$, c'est-à-dire $(x, y) \\, R \\, (x'', y'')$.",
+      "C'est la définition entre le premier et le troisième couple."
+     ],
+     [
+      "Ordre total ? Prenons $(1, 0)$ et $(0, 1)$. On a $1 \\leq 0$ faux, donc $(1, 0) \\, R \\, (0, 1)$ est faux ; et $1 \\leq 0$ faux aussi dans $(0, 1) \\, R \\, (1, 0)$.",
+      "Un seul contre-exemple suffit : ces deux couples ne sont comparables dans aucun sens."
+     ]
+    ],
+    "c": "$R$ est une relation d'ordre, mais pas un ordre total (c'est un ordre partiel)."
+   },
+   {
+    "t": "Ordre lexicographique (comme le dictionnaire)",
+    "q": "Sur $\\mathbb{R}^2$, on pose $(x, y) \\, R \\, (x', y') \\iff x < x' \\text{ ou } (x = x' \\text{ et } y \\leq y')$. Montrer que $R$ est un ordre total.",
+    "lines": [
+     [
+      "Réflexivité : $x = x$ et $y \\leq y$, donc $(x, y) \\, R \\, (x, y)$.",
+      "On est dans le second cas de la définition."
+     ],
+     [
+      "Antisymétrie : on suppose ① $(x, y) \\, R \\, (x', y')$ et ② $(x', y') \\, R \\, (x, y)$.",
+      "On numérote les hypothèses."
+     ],
+     [
+      "Si $x < x'$, ② exigerait $x' < x$ ou $x' = x$ : impossible. Donc $x = x'$.",
+      "On élimine le cas $x < x'$."
+     ],
+     [
+      "Alors ① et ② donnent $y \\leq y'$ et $y' \\leq y$, donc $y = y'$.",
+      "Même nombre de départ : on compare les deuxièmes coordonnées."
+     ],
+     [
+      "Transitivité : on suppose ① $(x, y) \\, R \\, (x', y')$ et ② $(x', y') \\, R \\, (x'', y'')$. Cas $x < x'$ : ② donne $x' \\leq x''$, donc $x < x''$.",
+      "Premier cas : la première coordonnée est déjà strictement plus petite."
+     ],
+     [
+      "Cas $x = x'$ et $y \\leq y'$ : si $x' < x''$ alors $x < x''$ ; si $x' = x''$ et $y' \\leq y''$ alors $x = x''$ et $y \\leq y''$.",
+      "Second cas : deux sous-cas selon ②. Dans tous, $(x, y) \\, R \\, (x'', y'')$."
+     ],
+     [
+      "Totalité : si $x \\neq x'$, l'un des deux est strictement plus petit ; si $x = x'$, on compare $y$ et $y'$.",
+      "Deux couples sont toujours comparables."
+     ]
+    ],
+    "c": "$R$ est une relation d'ordre totale : c'est l'ordre du dictionnaire (on compare d'abord la première lettre, puis la seconde)."
+   },
+   {
+    "t": "Relation d'équivalence avec un produit : $xy = x'y'$",
+    "q": "Sur $\\mathbb{R}^2$, on pose $(x, y) \\, R \\, (x', y') \\iff xy = x'y'$. Montrer que $R$ est une relation d'équivalence et déterminer la classe de $(1, 1)$.",
+    "lines": [
+     [
+      "Réflexivité : $xy = xy$, donc $(x, y) \\, R \\, (x, y)$.",
+      "Un nombre est égal à lui-même."
+     ],
+     [
+      "Symétrie : si $xy = x'y'$, alors $x'y' = xy$, donc $(x', y') \\, R \\, (x, y)$.",
+      "On lit l'égalité à l'envers."
+     ],
+     [
+      "Transitivité : ① $xy = x'y'$ et ② $x'y' = x''y''$ donnent $xy = x''y''$.",
+      "Si $a = b$ et $b = c$ alors $a = c$ (ici $a = xy$, $b = x'y'$, $c = x''y''$)."
+     ],
+     [
+      "Classe de $(1, 1)$ : $(x, y) \\, R \\, (1, 1) \\iff xy = 1 \\times 1 = 1$.",
+      "On remplace $(x', y')$ par $(1, 1)$."
+     ]
+    ],
+    "c": "$R$ est une relation d'équivalence, et la classe de $(1, 1)$ est $\\{(x, y) \\mid xy = 1\\}$, c'est-à-dire l'hyperbole $y = \\frac{1}{x}$ (avec $x \\neq 0$). Règle : une relation du type « $F(a) = F(b)$ » (même image) est toujours une relation d'équivalence."
+   },
+   {
+    "t": "Équivalence avec un produit en croix : $xy' = x'y$",
+    "q": "Sur $\\mathbb{R}^* \\times \\mathbb{R}$ (premier nombre non nul), on pose $(x, y) \\, R \\, (x', y') \\iff xy' = x'y$. Montrer que $R$ est une relation d'équivalence.",
+    "lines": [
+     [
+      "Réflexivité : $xy = xy$, donc $(x, y) \\, R \\, (x, y)$.",
+      "Dans la définition on remplace $(x', y')$ par $(x, y)$."
+     ],
+     [
+      "Symétrie : si $xy' = x'y$, alors $x'y = xy'$, donc $(x', y') \\, R \\, (x, y)$.",
+      "La condition est la même lue dans l'autre sens."
+     ],
+     [
+      "Transitivité : ① $xy' = x'y$ et ② $x'y'' = x''y'$.",
+      "On numérote les hypothèses."
+     ],
+     [
+      "On multiplie ② par $x$ : $xx'y'' = xx''y'$. Puis, avec ①, $xx''y' = x''(xy') = x''x'y$.",
+      "On remplace $xy'$ par $x'y$ grâce à ①."
+     ],
+     [
+      "Donc $xx'y'' = x'x''y$, soit $x'(xy'' - x''y) = 0$.",
+      "On met tout d'un côté et on factorise par $x'$."
+     ],
+     [
+      "Comme $x' \\neq 0$, on obtient $xy'' = x''y$, c'est-à-dire $(x, y) \\, R \\, (x'', y'')$.",
+      "On utilise l'hypothèse que le premier nombre est non nul : sans elle, on ne pourrait pas simplifier."
+     ],
+     [
+      "Sur $\\mathbb{R}^2$ tout entier, la transitivité échoue : $(1, 0) \\, R \\, (0, 0)$ et $(0, 0) \\, R \\, (0, 1)$ mais $1 \\times 1 \\neq 0 \\times 0$, donc $(1, 0)$ n'est pas en relation avec $(0, 1)$.",
+      "Contre-exemple : c'est pour cela qu'on exclut $x = 0$."
+     ]
+    ],
+    "c": "$R$ est une relation d'équivalence sur $\\mathbb{R}^* \\times \\mathbb{R}$ : deux couples sont en relation quand ils ont le même rapport $\\frac{y}{x}$."
+   },
+   {
+    "t": "Ni ordre ni équivalence : contre-exemples avec des couples",
+    "q": "Sur $\\mathbb{R}^2$, on pose $(x, y) \\, R \\, (x', y') \\iff x \\leq x'$. Étudier réflexivité, symétrie, antisymétrie, transitivité.",
+    "lines": [
+     [
+      "Réflexivité : $x \\leq x$, donc $(x, y) \\, R \\, (x, y)$ : vraie.",
+      "On teste avec le couple en relation avec lui-même."
+     ],
+     [
+      "Transitivité : $x \\leq x'$ et $x' \\leq x''$ donnent $x \\leq x''$ : vraie.",
+      "On enchaîne les inégalités."
+     ],
+     [
+      "Symétrie : $(0, 0) \\, R \\, (1, 0)$ est vrai ($0 \\leq 1$), mais $(1, 0) \\, R \\, (0, 0)$ est faux ($1 \\leq 0$) : fausse.",
+      "Un contre-exemple avec des nombres suffit pour réfuter."
+     ],
+     [
+      "Antisymétrie : $(1, 0) \\, R \\, (1, 5)$ et $(1, 5) \\, R \\, (1, 0)$ sont vrais (car $1 \\leq 1$), mais $(1, 0) \\neq (1, 5)$ : fausse.",
+      "Deux couples différents peuvent avoir la même première coordonnée."
+     ]
+    ],
+    "c": "$R$ est réflexive et transitive, mais ni symétrique ni antisymétrique : ce n'est ni une relation d'équivalence, ni une relation d'ordre. Elle ne regarde que la première coordonnée."
+   },
+   {
+    "t": "Ni ordre ni équivalence : la longueur d'un couple",
+    "q": "Sur $\\mathbb{R}^2$, on pose $(x, y) \\, R \\, (x', y') \\iff x^2 + y^2 \\leq x'^2 + y'^2$. Quelles propriétés a $R$ ?",
+    "lines": [
+     [
+      "Réflexivité : $x^2 + y^2 \\leq x^2 + y^2$ : vraie.",
+      "Une quantité est inférieure ou égale à elle-même."
+     ],
+     [
+      "Transitivité : ① $x^2 + y^2 \\leq x'^2 + y'^2$ et ② $x'^2 + y'^2 \\leq x''^2 + y''^2$ donnent $x^2 + y^2 \\leq x''^2 + y''^2$ : vraie.",
+      "On enchaîne les inégalités."
+     ],
+     [
+      "Symétrie : $(0, 0) \\, R \\, (1, 0)$ vrai ($0 \\leq 1$) mais $(1, 0) \\, R \\, (0, 0)$ faux ($1 \\leq 0$) : fausse.",
+      "Contre-exemple."
+     ],
+     [
+      "Antisymétrie : $(1, 0) \\, R \\, (0, 1)$ et $(0, 1) \\, R \\, (1, 0)$ sont vrais ($1 \\leq 1$) mais $(1, 0) \\neq (0, 1)$ : fausse.",
+      "Deux couples différents peuvent avoir la même « taille »."
+     ]
+    ],
+    "c": "$R$ est réflexive et transitive uniquement : ce n'est ni une équivalence ni un ordre. (C'est un « préordre ».)"
    }
   ]
  },
