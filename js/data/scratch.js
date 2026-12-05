@@ -54,7 +54,8 @@ export const scratchBank = {
   "Deuxième méthode : si une fonction est strictement croissante (ou strictement décroissante), elle est injective, car deux nombres différents ne peuvent jamais avoir la même image.",
   "Astuce générale : on étudie toujours la même équation $f(x) = y$. Injective : a-t-elle au plus une solution ? Surjective : au moins une ? Bijective : exactement une ?",
   "Ton professeur note les deux nombres $x$ et $x'$ (« $x$ prime »). C'est exactement la même chose que $x$ et $y$ : une deuxième lettre pour un deuxième nombre.",
-  "Attention : la factorisation ne conclut pas toujours. Après avoir obtenu un produit égal à zéro, regarde chaque facteur. Si l'un d'eux peut s'annuler sans que $x = x'$, la fonction n'est PAS injective, et il faut donner un contre-exemple."
+  "Attention : la factorisation ne conclut pas toujours. Après avoir obtenu un produit égal à zéro, regarde chaque facteur. Si l'un d'eux peut s'annuler sans que $x = x'$, la fonction n'est PAS injective, et il faut donner un contre-exemple.",
+  "Cette façon de raisonner (partir de $f(x) = f(x')$, factoriser, puis regarder chaque facteur) est celle des cours de licence. Elle marche pour la plupart des exercices d'injectivité : apprends la recette en 6 étapes juste en dessous."
  ],
  "notion-1-c4": [
   "**Surjective** veut dire : toutes les tables sont occupées. Aucune table d'arrivée ne reste vide.",

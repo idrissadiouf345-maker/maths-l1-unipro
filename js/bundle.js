@@ -4330,7 +4330,8 @@ const scratchBank = {
   "Deuxième méthode : si une fonction est strictement croissante (ou strictement décroissante), elle est injective, car deux nombres différents ne peuvent jamais avoir la même image.",
   "Astuce générale : on étudie toujours la même équation $f(x) = y$. Injective : a-t-elle au plus une solution ? Surjective : au moins une ? Bijective : exactement une ?",
   "Ton professeur note les deux nombres $x$ et $x'$ (« $x$ prime »). C'est exactement la même chose que $x$ et $y$ : une deuxième lettre pour un deuxième nombre.",
-  "Attention : la factorisation ne conclut pas toujours. Après avoir obtenu un produit égal à zéro, regarde chaque facteur. Si l'un d'eux peut s'annuler sans que $x = x'$, la fonction n'est PAS injective, et il faut donner un contre-exemple."
+  "Attention : la factorisation ne conclut pas toujours. Après avoir obtenu un produit égal à zéro, regarde chaque facteur. Si l'un d'eux peut s'annuler sans que $x = x'$, la fonction n'est PAS injective, et il faut donner un contre-exemple.",
+  "Cette façon de raisonner (partir de $f(x) = f(x')$, factoriser, puis regarder chaque facteur) est celle des cours de licence. Elle marche pour la plupart des exercices d'injectivité : apprends la recette en 6 étapes juste en dessous."
  ],
  "notion-1-c4": [
   "**Surjective** veut dire : toutes les tables sont occupées. Aucune table d'arrivée ne reste vide.",
@@ -4510,6 +4511,11 @@ const rigorTools = {
   "t": "Quand peut-on multiplier deux matrices ?",
   "b": "On peut multiplier $A$ par $B$ seulement si le nombre de colonnes de $A$ est égal au nombre de lignes de $B$. Si $A$ est $m \\times n$ et $B$ est $n \\times p$, alors $AB$ est $m \\times p$.",
   "e": "$(2 \\times 3)$ fois $(3 \\times 4)$ donne $(2 \\times 4)$."
+ },
+ "T17": {
+  "t": "La méthode du professeur pour l'injectivité (6 étapes)",
+  "b": "1) Écrire « Soient $x, x'$ tels que $f(x) = f(x')$ ». 2) Écrire l'égalité des deux expressions et faire disparaître les fractions (produit en croix). 3) Tout passer d'un côté pour obtenir « $= 0$ ». 4) Factoriser : sortir le facteur $(x - x')$. 5) Utiliser le produit nul : un facteur vaut $0$ ou l'autre. 6) Regarder le second facteur : s'il ne peut s'annuler que si $x = x'$, la fonction est injective ; s'il peut s'annuler avec $x \\neq x'$, elle ne l'est pas, et on donne un contre-exemple.",
+  "e": "$f(x) = \\dfrac{2x}{x^2 + 1}$ donne $(x - x')(1 - xx') = 0$ ; comme $xx' = 1$ est possible avec $x \\neq x'$, $f$ n'est pas injective."
  }
 };
 
@@ -4796,6 +4802,41 @@ const rigorBank = {
      ]
     ],
     "c": "$R$ est une relation d'ordre, mais pas un ordre total."
+   },
+   {
+    "t": "Relation sur les couples (preuve avec deux équations numérotées)",
+    "q": "Sur $\\mathbb{R}^2$, on pose $(x, y) \\, R \\, (x', y') \\iff x + y' = x' + y$. Montrer que $R$ est une relation d'équivalence et donner la classe de $(0, 0)$.",
+    "lines": [
+     [
+      "Réflexivité : $x + y = x + y$, donc $(x, y) \\, R \\, (x, y)$.",
+      "Un couple est toujours en relation avec lui-même."
+     ],
+     [
+      "Symétrie : si $(x, y) \\, R \\, (x', y')$, alors $x + y' = x' + y$, c'est-à-dire $x' + y = x + y'$, donc $(x', y') \\, R \\, (x, y)$.",
+      "On lit l'égalité à l'envers : la condition est la même dans les deux sens."
+     ],
+     [
+      "Transitivité : on suppose ① $x + y' = x' + y$ et ② $x' + y'' = x'' + y'$.",
+      "Pour trois couples, on écrit deux équations numérotées."
+     ],
+     [
+      "① + ② : $x + y' + x' + y'' = x' + y + x'' + y'$",
+      "On additionne les deux égalités membre à membre."
+     ],
+     [
+      "On simplifie $x'$ et $y'$ des deux côtés : $x + y'' = y + x''$.",
+      "Ce qui apparaît des deux côtés se supprime."
+     ],
+     [
+      "Donc $(x, y) \\, R \\, (x'', y'')$.",
+      "C'est la définition de la relation entre le premier et le troisième couple."
+     ],
+     [
+      "Classe de $(0, 0)$ : $(x, y) \\, R \\, (0, 0) \\iff x + 0 = 0 + y \\iff x = y$.",
+      "On remplace $(x', y')$ par $(0, 0)$ dans la définition."
+     ]
+    ],
+    "c": "$R$ est une relation d'équivalence, et la classe de $(0, 0)$ est la diagonale $\\{(x, x) \\mid x \\in \\mathbb{R}\\}$. (Exercice classique du même style que celui de ton tableau.)"
    }
   ]
  },
@@ -4920,6 +4961,7 @@ const rigorBank = {
  },
  "notion-1-c3": {
   "tools": [
+   "T17",
    "T1",
    "T2",
    "T3",
@@ -5014,6 +5056,96 @@ const rigorBank = {
      ]
     ],
     "c": "La restriction de $f$ à $[-1, 1]$ est injective. (On l'a rendue injective en supprimant les nombres $x$ et $\\frac{1}{x}$ qui avaient la même image.)"
+   },
+   {
+    "t": "Un deuxième exercice du même style : $x + \\frac{1}{x}$",
+    "q": "Soit $f : \\mathbb{R}^* \\to \\mathbb{R}$, $f(x) = x + \\dfrac{1}{x}$. Étudier l'injectivité de $f$, puis celle de sa restriction à $[1, +\\infty[$.",
+    "lines": [
+     [
+      "Soient $x, x' \\in \\mathbb{R}^*$ tels que $f(x) = f(x')$.",
+      "Début classique, avec la notation de ton professeur."
+     ],
+     [
+      "$x + \\dfrac{1}{x} = x' + \\dfrac{1}{x'}$",
+      "On écrit l'égalité."
+     ],
+     [
+      "$\\Rightarrow (x - x') + \\left(\\dfrac{1}{x} - \\dfrac{1}{x'}\\right) = 0$",
+      "On regroupe les $x$ ensemble et les inverses ensemble."
+     ],
+     [
+      "$\\Rightarrow (x - x') + \\dfrac{x' - x}{xx'} = 0$",
+      "On met $\\frac{1}{x} - \\frac{1}{x'}$ au même dénominateur."
+     ],
+     [
+      "$\\Rightarrow (x - x') - \\dfrac{x - x'}{xx'} = 0$",
+      "On remplace $x' - x$ par $-(x - x')$ pour faire apparaître le même facteur partout."
+     ],
+     [
+      "$\\Rightarrow (x - x')\\left(1 - \\dfrac{1}{xx'}\\right) = 0$",
+      "Facteur commun $(x - x')$."
+     ],
+     [
+      "$\\Rightarrow x = x' \\text{ ou } xx' = 1$",
+      "Produit nul ; $1 - \\frac{1}{xx'} = 0$ équivaut à $xx' = 1$."
+     ],
+     [
+      "Le second cas est possible avec $x \\neq x'$ : $x = 2$ et $x' = \\dfrac{1}{2}$.",
+      "On cherche un contre-exemple : deux nombres différents de produit $1$."
+     ],
+     [
+      "$f(2) = 2 + \\dfrac{1}{2} = \\dfrac{5}{2}$ et $f\\left(\\dfrac{1}{2}\\right) = \\dfrac{1}{2} + 2 = \\dfrac{5}{2}$.",
+      "Vérification : les deux images sont égales."
+     ],
+     [
+      "Sur $[1, +\\infty[$ : si $xx' = 1$ avec $x, x' \\geq 1$, alors $xx' \\geq x' \\geq 1$, avec égalité seulement si $x' = 1$ puis $x = 1$. Donc $x = x' = 1$.",
+      "Dans ce cas le second facteur ne s'annule que si $x = x'$ : la restriction est injective."
+     ]
+    ],
+    "c": "$f$ n'est pas injective sur $\\mathbb{R}^*$ (car $f(2) = f(\\frac{1}{2})$), mais sa restriction à $[1, +\\infty[$ l'est."
+   },
+   {
+    "t": "Quand la factorisation donne $(x - x')(x + x')$",
+    "q": "Soit $g : \\mathbb{R} \\to \\mathbb{R}$, $g(x) = \\dfrac{x^2}{x^2 + 1}$. Étudier l'injectivité de $g$.",
+    "lines": [
+     [
+      "Soient $x, x' \\in \\mathbb{R}$ tels que $g(x) = g(x')$.",
+      "Début classique."
+     ],
+     [
+      "$\\dfrac{x^2}{x^2 + 1} = \\dfrac{x'^2}{x'^2 + 1}$",
+      "On écrit l'égalité. Les dénominateurs sont toujours non nuls."
+     ],
+     [
+      "$\\Rightarrow x^2(x'^2 + 1) = x'^2(x^2 + 1)$",
+      "Produit en croix."
+     ],
+     [
+      "$\\Rightarrow x^2x'^2 + x^2 = x'^2x^2 + x'^2$",
+      "On développe."
+     ],
+     [
+      "$\\Rightarrow x^2 = x'^2$",
+      "Le terme $x^2x'^2$ est présent des deux côtés : il disparaît."
+     ],
+     [
+      "$\\Rightarrow (x - x')(x + x') = 0$",
+      "Différence de deux carrés : $a^2 - b^2 = (a - b)(a + b)$."
+     ],
+     [
+      "$\\Rightarrow x = x' \\text{ ou } x = -x'$",
+      "Produit nul."
+     ],
+     [
+      "Le second cas est possible avec $x \\neq x'$ : $x = 1$ et $x' = -1$.",
+      "Contre-exemple : deux nombres opposés."
+     ],
+     [
+      "$g(1) = \\dfrac{1}{2} = g(-1)$.",
+      "Vérification."
+     ]
+    ],
+    "c": "$g$ n'est pas injective. Une fonction paire ($g(-x) = g(x)$) n'est jamais injective sur $\\mathbb{R}$."
    },
    {
     "t": "Injectivité d'une fraction (produit en croix)",
