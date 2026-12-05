@@ -35,6 +35,51 @@ export const rigorTools = {
   "t": "Signe d'un produit ou d'un quotient",
   "b": "Un produit ou un quotient est positif quand les facteurs ont le même signe (nombre pair de signes $-$). On fait un tableau de signes : une ligne par facteur, puis une ligne pour le résultat.",
   "e": "$(x - 1)(x + 2)$ est négatif seulement pour $x$ entre $-2$ et $1$."
+ },
+ "T8": {
+  "t": "Prouver l'égalité de deux ensembles : deux méthodes",
+  "b": "Méthode 1, la double inclusion : on montre $A \\subset B$, puis $B \\subset A$. Méthode 2, les équivalences : on prend $x$ quelconque et on enchaîne $x \\in A \\iff \\dots \\iff x \\in B$. La seconde est plus courte, mais chaque équivalence doit être justifiée.",
+  "e": "« Soit $x \\in E$. $x \\in A \\iff \\dots \\iff x \\in B$. Donc $A = B$. »"
+ },
+ "T9": {
+  "t": "Les 4 propriétés d'une relation (et un piège)",
+  "b": "Réflexive : $\\forall x,\\ x \\, R \\, x$. Symétrique : $x \\, R \\, y \\Rightarrow y \\, R \\, x$. Antisymétrique : ($x \\, R \\, y$ et $y \\, R \\, x$) $\\Rightarrow x = y$. Transitive : ($x \\, R \\, y$ et $y \\, R \\, z$) $\\Rightarrow x \\, R \\, z$. Équivalence = réflexive + symétrique + transitive. Ordre = réflexive + antisymétrique + transitive. Exemples : « $=$ » a les quatre propriétés ; « $\\leq$ » est réflexive, antisymétrique, transitive ; « $<$ » est antisymétrique et transitive seulement ; « divise » dans $\\mathbb{N}^*$ est un ordre ; « congruence modulo $n$ » est une équivalence. Piège : symétrique + transitive n'entraîne PAS réflexive (la relation vide sur $\\{1, 2\\}$ est symétrique et transitive, mais pas réflexive).",
+  "e": "Dans $\\mathbb{R}$ : $1 \\leq 2$ mais $2 \\leq 1$ est faux, donc « $\\leq$ » n'est pas symétrique."
+ },
+ "T10": {
+  "t": "Une équation, trois questions",
+  "b": "Pour étudier $f : E \\to F$, on regarde toujours la même équation $f(x) = y$ d'inconnue $x$. Injective : a-t-elle AU PLUS une solution ? Surjective : a-t-elle AU MOINS une solution ? Bijective : a-t-elle EXACTEMENT une solution ?",
+  "e": "$f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$ : $x^2 = 4$ a deux solutions (pas injective) ; $x^2 = -1$ n'en a aucune (pas surjective)."
+ },
+ "T11": {
+  "t": "Tout dépend des ensembles de départ et d'arrivée",
+  "b": "Injective, surjective, bijective ne dépendent pas seulement de la formule de $f$, mais aussi de son ensemble de départ et de son ensemble d'arrivée. En réduisant le départ (restriction) on peut rendre une application injective ; en réduisant l'arrivée à l'image, on peut la rendre surjective.",
+  "e": "$x \\mapsto x^2$ n'est ni injective ni surjective de $\\mathbb{R}$ dans $\\mathbb{R}$, mais elle est bijective de $[0, +\\infty[$ dans $[0, +\\infty[$."
+ },
+ "T12": {
+  "t": "Trouver une racine évidente",
+  "b": "Pour factoriser un polynôme, on cherche d'abord une racine « évidente » en testant des petites valeurs : $0$, $1$, $-1$, $2$, $-2$... Si le polynôme a des coefficients entiers, ses racines entières divisent son terme constant : pour $x^3 - 7x + 6$, teste les diviseurs de $6$ : $\\pm 1, \\pm 2, \\pm 3, \\pm 6$.",
+  "e": "$P(1) = 1 - 7 + 6 = 0$ : $1$ est racine."
+ },
+ "T13": {
+  "t": "Signe de $ax + b$ et valeurs interdites",
+  "b": "$ax + b$ s'annule en $x = -\\dfrac{b}{a}$ : il a le signe de $a$ à droite de cette valeur et le signe contraire à gauche. Dans un tableau de signes, une valeur interdite (dénominateur nul) se marque par une double barre, et le crochet est toujours ouvert en cette valeur.",
+  "e": "$2x + 1$ est négatif avant $-\\frac{1}{2}$ et positif après."
+ },
+ "T14": {
+  "t": "Résoudre un problème en 5 étapes",
+  "b": "1) Choisir l'inconnue. 2) Mettre le problème en équation. 3) Résoudre. 4) Vérifier dans l'énoncé. 5) Conclure par une phrase avec l'unité.",
+  "e": "« Soit $x$ le nombre de kilomètres... Le trajet fait $12$ km. »"
+ },
+ "T15": {
+  "t": "Forme canonique par $\\alpha$ et $\\beta$",
+  "b": "$ax^2 + bx + c = a(x - \\alpha)^2 + \\beta$ avec $\\alpha = -\\dfrac{b}{2a}$ et $\\beta = f(\\alpha)$ (la valeur du trinôme en $\\alpha$). Le point $(\\alpha, \\beta)$ est le sommet de la parabole.",
+  "e": "$x^2 - 10x + 16$ : $\\alpha = 5$, $\\beta = 25 - 50 + 16 = -9$, donc $(x - 5)^2 - 9$."
+ },
+ "T16": {
+  "t": "Quand peut-on multiplier deux matrices ?",
+  "b": "On peut multiplier $A$ par $B$ seulement si le nombre de colonnes de $A$ est égal au nombre de lignes de $B$. Si $A$ est $m \\times n$ et $B$ est $n \\times p$, alors $AB$ est $m \\times p$.",
+  "e": "$(2 \\times 3)$ fois $(3 \\times 4)$ donne $(2 \\times 4)$."
  }
 };
 
@@ -42,7 +87,8 @@ export const rigorBank = {
  "notion-1-a1": {
   "tools": [
    "T5",
-   "T2"
+   "T2",
+   "T8"
   ],
   "proofs": [
    {
@@ -58,15 +104,15 @@ export const rigorBank = {
       "On prend un élément quelconque de $A$ : on ne sait rien de lui, sauf qu'il est dans $A$."
      ],
      [
-      "Alors §x^2 - 3x + 2 = 0.",
+      "Alors $x^2 - 3x + 2 = 0$.",
       "Être dans $A$ veut dire vérifier l'équation."
      ],
      [
-      "Donc §(x - 1)(x - 2) = 0.",
+      "Donc $(x - 1)(x - 2) = 0$.",
       "On factorise : en développant $(x-1)(x-2)$, on retrouve bien $x^2 - 3x + 2$."
      ],
      [
-      "Donc §x = 1 \\text{ ou } x = 2, c'est-à-dire $x \\in B$.",
+      "Donc $x = 1 \\text{ ou } x = 2$, c'est-à-dire $x \\in B$.",
       "Un produit est nul si l'un des facteurs est nul."
      ],
      [
@@ -74,17 +120,68 @@ export const rigorBank = {
       "On fait le chemin inverse : tout élément de $B$ est-il dans $A$ ?"
      ],
      [
-      "$1^2 - 3 \\times 1 + 2 = 0 et §2^2 - 3 \\times 2 + 2 = 0.$",
+      "$1^2 - 3 \\times 1 + 2 = 0$ et $2^2 - 3 \\times 2 + 2 = 0$.",
       "On vérifie que $1$ et $2$ satisfont bien l'équation."
      ]
     ],
     "c": "On a $A \\subset B$ et $B \\subset A$, donc $A = B$."
+   },
+   {
+    "t": "Une équivalence entre parties : $\\mathcal{P}(A) \\subset \\mathcal{P}(B) \\iff A \\subset B$",
+    "q": "Montrer que $\\mathcal{P}(A) \\subset \\mathcal{P}(B) \\iff A \\subset B$.",
+    "lines": [
+     [
+      "($\\Rightarrow$) Supposons $\\mathcal{P}(A) \\subset \\mathcal{P}(B)$.",
+      "On démontre d'abord le sens « de gauche à droite »."
+     ],
+     [
+      "Comme $A \\subset A$, on a $A \\in \\mathcal{P}(A)$.",
+      "$A$ est une partie de lui-même."
+     ],
+     [
+      "Donc $A \\in \\mathcal{P}(B)$, c'est-à-dire $A \\subset B$.",
+      "Par hypothèse, toute partie de $A$ est une partie de $B$."
+     ],
+     [
+      "($\\Leftarrow$) Supposons $A \\subset B$. Soit $X \\in \\mathcal{P}(A)$, c'est-à-dire $X \\subset A$.",
+      "Sens « de droite à gauche » : on prend une partie quelconque de $A$."
+     ],
+     [
+      "Comme $X \\subset A$ et $A \\subset B$, on a $X \\subset B$, donc $X \\in \\mathcal{P}(B)$.",
+      "L'inclusion est transitive : un petit paquet dans un paquet moyen, lui-même dans un grand paquet."
+     ]
+    ],
+    "c": "Les deux sens sont démontrés : $\\mathcal{P}(A) \\subset \\mathcal{P}(B) \\iff A \\subset B$."
+   },
+   {
+    "t": "Nombre de parties d'un ensemble fini",
+    "q": "Montrer qu'un ensemble $E$ à $n$ éléments a exactement $2^n$ parties.",
+    "lines": [
+     [
+      "Écrivons $E = \\{a_1, a_2, \\dots, a_n\\}$.",
+      "On numérote les éléments."
+     ],
+     [
+      "Une partie de $E$ est entièrement décrite en répondant, pour chaque $k$, à la question « $a_k$ est-il dans la partie ? ».",
+      "Pour chaque élément : $2$ choix (dedans ou dehors)."
+     ],
+     [
+      "Les $n$ choix sont indépendants : il y a $2 \\times 2 \\times \\dots \\times 2$ (n fois) possibilités.",
+      "Principe de multiplication."
+     ],
+     [
+      "Donc $|\\mathcal{P}(E)| = 2^n$.",
+      "Vérification pour $n = 2$ : $\\{a, b\\}$ a bien $4$ parties."
+     ]
+    ],
+    "c": "Un ensemble à $n$ éléments a exactement $2^n$ parties."
    }
   ]
  },
  "notion-1-a2": {
   "tools": [
-   "T5"
+   "T5",
+   "T8"
   ],
   "proofs": [
    {
@@ -113,6 +210,71 @@ export const rigorBank = {
      ]
     ],
     "c": "Les deux ensembles ont exactement les mêmes éléments : ils sont égaux."
+   },
+   {
+    "t": "Lois de De Morgan",
+    "q": "Montrer que $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$ (complémentaires dans $E$).",
+    "lines": [
+     [
+      "Soit $x \\in E$. $x \\in \\overline{A \\cup B} \\iff x \\notin A \\cup B$",
+      "Définition du complémentaire."
+     ],
+     [
+      "$\\iff \\text{non}\\,(x \\in A \\text{ ou } x \\in B)$",
+      "Définition de l'union."
+     ],
+     [
+      "$\\iff x \\notin A \\text{ et } x \\notin B$",
+      "Le contraire de « ou » est « et » : c'est la règle de négation de la logique."
+     ],
+     [
+      "$\\iff x \\in \\overline{A} \\cap \\overline{B}$",
+      "Définition de l'intersection."
+     ]
+    ],
+    "c": "La loi de De Morgan sur les ensembles est la règle « non (P ou Q) = (non P) et (non Q) » appliquée aux éléments."
+   },
+   {
+    "t": "Complémentaire et inclusion",
+    "q": "Montrer que $A \\subset B \\iff \\overline{B} \\subset \\overline{A}$.",
+    "lines": [
+     [
+      "($\\Rightarrow$) Supposons $A \\subset B$. Soit $x \\in \\overline{B}$, donc $x \\notin B$.",
+      "On prend un élément quelconque hors de $B$."
+     ],
+     [
+      "Si $x$ était dans $A$, il serait dans $B$ (car $A \\subset B$) : contradiction.",
+      "Raisonnement par l'absurde."
+     ],
+     [
+      "Donc $x \\notin A$, c'est-à-dire $x \\in \\overline{A}$ : on a montré $\\overline{B} \\subset \\overline{A}$.",
+      "Conclusion du premier sens."
+     ],
+     [
+      "($\\Leftarrow$) On applique ce qu'on vient de démontrer à $\\overline{B} \\subset \\overline{A}$ : on obtient $\\overline{\\overline{A}} \\subset \\overline{\\overline{B}}$, soit $A \\subset B$.",
+      "Le complémentaire du complémentaire est l'ensemble de départ."
+     ]
+    ],
+    "c": "$A \\subset B \\iff \\overline{B} \\subset \\overline{A}$."
+   },
+   {
+    "t": "Cardinal d'un produit cartésien",
+    "q": "Montrer que si $A$ a $p$ éléments et $B$ a $q$ éléments, alors $A \\times B$ a $p \\times q$ éléments.",
+    "lines": [
+     [
+      "Fixons un élément $a \\in A$.",
+      "On range les couples selon leur première coordonnée."
+     ],
+     [
+      "Les couples de la forme $(a, b)$ sont au nombre de $q$ (un par élément $b$ de $B$).",
+      "Pour chaque $a$, $q$ couples."
+     ],
+     [
+      "Comme il y a $p$ éléments $a$, il y a $p \\times q$ couples en tout.",
+      "On additionne $p$ fois le nombre $q$."
+     ]
+    ],
+    "c": "$|A \\times B| = |A| \\times |B|$. Attention : $A \\times B \\neq B \\times A$ en général (par exemple $(1, 0) \\neq (0, 1)$)."
    }
   ]
  },
@@ -120,7 +282,8 @@ export const rigorBank = {
   "tools": [
    "T1",
    "T2",
-   "T5"
+   "T5",
+   "T9"
   ],
   "proofs": [
    {
@@ -128,19 +291,19 @@ export const rigorBank = {
     "q": "Sur $\\mathbb{R}$, on pose $x \\, R \\, y \\iff x^2 - x = y^2 - y$. Montrer que $R$ est une relation d'équivalence et déterminer la classe de $x$.",
     "lines": [
      [
-      "Réflexivité : pour tout $x$, §x^2 - x = x^2 - x, donc $x \\, R \\, x$.",
+      "Réflexivité : pour tout $x$, $x^2 - x = x^2 - x$, donc $x \\, R \\, x$.",
       "Un nombre est toujours égal à lui-même."
      ],
      [
-      "Symétrie : si $x \\, R \\, y$, alors §x^2 - x = y^2 - y, donc §y^2 - y = x^2 - x, donc $y \\, R \\, x$.",
+      "Symétrie : si $x \\, R \\, y$, alors $x^2 - x = y^2 - y$, donc $y^2 - y = x^2 - x$, donc $y \\, R \\, x$.",
       "On lit l'égalité à l'envers."
      ],
      [
-      "Transitivité : si $x \\, R \\, y$ et $y \\, R \\, z$, alors §x^2 - x = y^2 - y = z^2 - z, donc $x \\, R \\, z$.",
+      "Transitivité : si $x \\, R \\, y$ et $y \\, R \\, z$, alors $x^2 - x = y^2 - y = z^2 - z$, donc $x \\, R \\, z$.",
       "Si $a = b$ et $b = c$ alors $a = c$."
      ],
      [
-      "Classe de $x$ : §y \\, R \\, x \\iff y^2 - x^2 - (y - x) = 0",
+      "Classe de $x$ : $y \\, R \\, x \\iff y^2 - x^2 - (y - x) = 0$",
       "On met tout d'un côté."
      ],
      [
@@ -153,6 +316,56 @@ export const rigorBank = {
      ]
     ],
     "c": "$R$ est une relation d'équivalence, et la classe de $x$ est $\\{x,\\ 1 - x\\}$."
+   },
+   {
+    "t": "La congruence modulo 3 et ses classes",
+    "q": "Sur $\\mathbb{Z}$, on pose $x \\equiv y \\iff x - y$ est un multiple de $3$. Montrer que c'est une relation d'équivalence et donner ses classes.",
+    "lines": [
+     [
+      "Réflexivité : $x - x = 0 = 3 \\times 0$.",
+      "Zéro est un multiple de $3$."
+     ],
+     [
+      "Symétrie : si $x - y = 3k$, alors $y - x = 3(-k)$.",
+      "L'opposé d'un multiple de $3$ est un multiple de $3$."
+     ],
+     [
+      "Transitivité : si $x - y = 3k$ et $y - z = 3k'$, alors $x - z = 3(k + k')$.",
+      "On additionne les deux égalités."
+     ],
+     [
+      "Par division euclidienne, tout entier s'écrit $x = 3q + r$ avec $r \\in \\{0, 1, 2\\}$.",
+      "Le reste $r$ est $0$, $1$ ou $2$."
+     ],
+     [
+      "Si $x = 3q + r$ et $y = 3q' + r'$ : $x - y = 3(q - q') + (r - r')$, et $r - r' \\in \\{-2, \\dots, 2\\}$ n'est multiple de $3$ que s'il vaut $0$.",
+      "Donc $x \\equiv y$ si et seulement si $x$ et $y$ ont le même reste."
+     ]
+    ],
+    "c": "$\\equiv$ est une relation d'équivalence ayant $3$ classes : les multiples de $3$, les nombres de reste $1$, et ceux de reste $2$."
+   },
+   {
+    "t": "La divisibilité est une relation d'ordre (partiel)",
+    "q": "Sur $\\mathbb{N}^*$, on pose $x \\, R \\, y \\iff x$ divise $y$. Montrer que $R$ est une relation d'ordre. Est-il total ?",
+    "lines": [
+     [
+      "Réflexivité : $x = x \\times 1$, donc $x$ divise $x$.",
+      "Tout nombre se divise lui-même."
+     ],
+     [
+      "Antisymétrie : si $x$ divise $y$ et $y$ divise $x$, alors $x \\leq y$ et $y \\leq x$, donc $x = y$.",
+      "Un diviseur d'un entier strictement positif est inférieur ou égal à cet entier."
+     ],
+     [
+      "Transitivité : si $y = xk$ et $z = yk'$, alors $z = x(kk')$.",
+      "On remplace $y$ par $xk$."
+     ],
+     [
+      "Ordre total ? $2$ ne divise pas $3$ et $3$ ne divise pas $2$ : ces deux nombres ne sont pas comparables.",
+      "Un seul contre-exemple suffit."
+     ]
+    ],
+    "c": "$R$ est une relation d'ordre, mais pas un ordre total."
    }
   ]
  },
@@ -170,11 +383,11 @@ export const rigorBank = {
       "On prend un élément quelconque de l'ensemble de départ."
      ],
      [
-      "Comme $x \\neq 2$, on a §x - 2 \\neq 0.",
+      "Comme $x \\neq 2$, on a $x - 2 \\neq 0$.",
       "C'est cette condition qui rend la division possible."
      ],
      [
-      "Donc §\\dfrac{1}{x - 2} existe : c'est un réel, et il est unique.",
+      "Donc $\\dfrac{1}{x - 2} existe$ : c'est un réel, et il est unique.",
       "À chaque $x$ du départ, on associe UNE seule valeur dans l'arrivée."
      ]
     ],
@@ -197,15 +410,15 @@ export const rigorBank = {
       "Début classique de toute preuve d'injectivité."
      ],
      [
-      "Alors §a^2 = b^2, donc §a^2 - b^2 = 0.",
+      "Alors $a^2 = b^2$, donc $a^2 - b^2 = 0$.",
       "On met tout d'un côté."
      ],
      [
-      "Donc §(a - b)(a + b) = 0.",
+      "Donc $(a - b)(a + b) = 0$.",
       "Factorisation de 3ème : $a^2 - b^2 = (a - b)(a + b)$."
      ],
      [
-      "Donc §a - b = 0 \\text{ ou } a + b = 0.",
+      "Donc $a - b = 0 \\text{ ou } a + b = 0$.",
       "Produit nul."
      ],
      [
@@ -232,7 +445,7 @@ export const rigorBank = {
     "q": "Soit $f(x) = x^2$ de $\\mathbb{R}$ dans $\\mathbb{R}$. Déterminer $f^{-1}([1, 4])$.",
     "lines": [
      [
-      "Soit $x \\in \\mathbb{R}$. §x \\in f^{-1}([1, 4]) \\iff f(x) \\in [1, 4]",
+      "Soit $x \\in \\mathbb{R}$. $x \\in f^{-1}([1, 4]) \\iff f(x) \\in [1, 4]$",
       "Définition de l'image réciproque."
      ],
      [
@@ -255,7 +468,7 @@ export const rigorBank = {
     "q": "Montrer que $f(A \\cup A') = f(A) \\cup f(A')$.",
     "lines": [
      [
-      "Soit $y \\in F$. §y \\in f(A \\cup A') \\iff \\exists x \\in A \\cup A',\\ y = f(x)",
+      "Soit $y \\in F$. $y \\in f(A \\cup A') \\iff \\exists x \\in A \\cup A',\\ y = f(x)$",
       "Définition de l'image directe."
      ],
      [
@@ -281,7 +494,9 @@ export const rigorBank = {
    "T2",
    "T3",
    "T5",
-   "T6"
+   "T6",
+   "T10",
+   "T11"
   ],
   "proofs": [
    {
@@ -366,7 +581,7 @@ export const rigorBank = {
     "q": "Montrer que $f(x) = x^3 + x$ est injective sur $\\mathbb{R}$.",
     "lines": [
      [
-      "Soient $x, y \\in \\mathbb{R}$ tels que §x^3 + x = y^3 + y.",
+      "Soient $x, y \\in \\mathbb{R}$ tels que $x^3 + x = y^3 + y$.",
       "Début classique."
      ],
      [
@@ -382,22 +597,47 @@ export const rigorBank = {
       "Facteur commun $(x - y)$."
      ],
      [
-      "Or §x^2 + xy + y^2 = \\left(x + \\tfrac{y}{2}\\right)^2 + \\tfrac{3y^2}{4} \\geq 0, donc le second facteur est $\\geq 1 > 0$.",
+      "Or $x^2 + xy + y^2 = \\left(x + \\tfrac{y}{2}\\right)^2 + \\tfrac{3y^2}{4} \\geq 0$, donc le second facteur est $\\geq 1 > 0$.",
       "On écrit le second facteur comme un carré plus un positif : il ne peut jamais être nul."
      ],
      [
-      "Le produit est nul et le second facteur est non nul, donc §x - y = 0.",
+      "Le produit est nul et le second facteur est non nul, donc $x - y = 0$.",
       "Produit nul."
      ]
     ],
     "c": "$x = y$ : $f$ est injective."
+   },
+   {
+    "t": "Une application strictement monotone est injective",
+    "q": "Montrer qu'une fonction $f$ strictement croissante sur un intervalle $I$ est injective.",
+    "lines": [
+     [
+      "Soient $x, y \\in I$ avec $x \\neq y$.",
+      "On prouve la contraposée : « $x \\neq y \\Rightarrow f(x) \\neq f(y)$ »."
+     ],
+     [
+      "Quitte à échanger les rôles de $x$ et $y$, on peut supposer $x < y$.",
+      "Deux nombres différents sont toujours comparables."
+     ],
+     [
+      "Comme $f$ est strictement croissante, $f(x) < f(y)$.",
+      "C'est la définition de strictement croissante."
+     ],
+     [
+      "Donc $f(x) \\neq f(y)$.",
+      "Deux nombres tels que l'un est strictement plus petit sont différents."
+     ]
+    ],
+    "c": "$f$ est injective. (Même résultat pour une fonction strictement décroissante.)"
    }
   ]
  },
  "notion-1-c4": {
   "tools": [
    "T4",
-   "T6"
+   "T6",
+   "T10",
+   "T11"
   ],
   "proofs": [
    {
@@ -432,11 +672,11 @@ export const rigorBank = {
     "q": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2 - 4x$. Déterminer $f(\\mathbb{R})$ et dire si $f$ est surjective.",
     "lines": [
      [
-      "Soit $y \\in \\mathbb{R}$. $y \\in f(\\mathbb{R}) \\iff$ l'équation §x^2 - 4x - y = 0 a une solution réelle.",
+      "Soit $y \\in \\mathbb{R}$. $y \\in f(\\mathbb{R}) \\iff$ l'équation $x^2 - 4x - y = 0$ a une solution réelle.",
       "On cherche pour quels $y$ l'équation d'inconnue $x$ a une solution."
      ],
      [
-      "Son discriminant est §\\Delta = 16 + 4y.",
+      "Son discriminant est $\\Delta = 16 + 4y$.",
       "$a = 1$, $b = -4$, $c = -y$ : $\\Delta = b^2 - 4ac = 16 + 4y$."
      ],
      [
@@ -451,7 +691,9 @@ export const rigorBank = {
  "notion-1-c5": {
   "tools": [
    "T4",
-   "T6"
+   "T6",
+   "T10",
+   "T11"
   ],
   "proofs": [
    {
@@ -478,15 +720,15 @@ export const rigorBank = {
     "q": "Montrer que $g : [2, +\\infty[ \\to [-4, +\\infty[$, $g(x) = x^2 - 4x$ est bijective.",
     "lines": [
      [
-      "Soit $y \\geq -4$. On résout §x^2 - 4x - y = 0 avec $x \\geq 2$.",
+      "Soit $y \\geq -4$. On résout $x^2 - 4x - y = 0$ avec $x \\geq 2$.",
       "On cherche les antécédents de $y$."
      ],
      [
-      "$\\Delta = 16 + 4y \\geq 0, donc §x = 2 \\pm \\sqrt{4 + y}.$",
+      "$\\Delta = 16 + 4y \\geq 0$, donc $x = 2 \\pm \\sqrt{4 + y}$.",
       "Formule des racines : $\\frac{4 \\pm \\sqrt{16 + 4y}}{2} = 2 \\pm \\sqrt{4 + y}$."
      ],
      [
-      "Pour $x \\geq 2$, seule §x = 2 + \\sqrt{4 + y} convient.",
+      "Pour $x \\geq 2$, seule $x = 2 + \\sqrt{4 + y}$ convient.",
       "L'autre solution est $\\leq 2$ (et vaut $2$ seulement si $y = -4$, ce qui donne la même valeur)."
      ]
     ],
@@ -505,19 +747,19 @@ export const rigorBank = {
     "q": "Montrer que si $f : E \\to F$ et $g : F \\to G$ sont injectives, alors $g \\circ f$ est injective.",
     "lines": [
      [
-      "Soient $x, y \\in E$ tels que §(g \\circ f)(x) = (g \\circ f)(y).",
+      "Soient $x, y \\in E$ tels que $(g \\circ f)(x) = (g \\circ f)(y)$.",
       "Début classique."
      ],
      [
-      "Alors §g(f(x)) = g(f(y)).",
+      "Alors $g(f(x)) = g(f(y))$.",
       "Définition de la composée."
      ],
      [
-      "Comme $g$ est injective, §f(x) = f(y).",
+      "Comme $g$ est injective, $f(x) = f(y)$.",
       "On applique l'injectivité de $g$ aux éléments $f(x)$ et $f(y)$ de $F$."
      ],
      [
-      "Comme $f$ est injective, §x = y.",
+      "Comme $f$ est injective, $x = y$.",
       "On applique l'injectivité de $f$."
      ]
     ],
@@ -528,15 +770,15 @@ export const rigorBank = {
     "q": "Montrer que si $g \\circ f$ est injective, alors $f$ est injective.",
     "lines": [
      [
-      "Soient $x, y \\in E$ tels que §f(x) = f(y).",
+      "Soient $x, y \\in E$ tels que $f(x) = f(y)$.",
       "On veut montrer $x = y$."
      ],
      [
-      "Alors §g(f(x)) = g(f(y)), c'est-à-dire §(g \\circ f)(x) = (g \\circ f)(y).",
+      "Alors $g(f(x)) = g(f(y))$, c'est-à-dire $(g \\circ f)(x) = (g \\circ f)(y)$.",
       "On applique $g$ des deux côtés : des éléments égaux ont des images égales."
      ],
      [
-      "Comme $g \\circ f$ est injective, §x = y.",
+      "Comme $g \\circ f$ est injective, $x = y$.",
       "C'est l'hypothèse."
      ]
     ],
@@ -574,15 +816,15 @@ export const rigorBank = {
     "q": "Soit $f : \\mathbb{R} \\setminus \\{3\\} \\to \\mathbb{R} \\setminus \\{2\\}$, $f(x) = \\dfrac{2x + 1}{x - 3}$ (bijective). Déterminer $f^{-1}$ et la vérifier.",
     "lines": [
      [
-      "Pour $y \\neq 2$ : §f(x) = y \\iff x = \\dfrac{3y + 1}{y - 2}",
+      "Pour $y \\neq 2$ : $f(x) = y \\iff x = \\dfrac{3y + 1}{y - 2}$",
       "Résolution de l'équation $f(x) = y$ (voir les notions précédentes)."
      ],
      [
-      "Donc §f^{-1}(y) = \\dfrac{3y + 1}{y - 2}.",
+      "Donc $f^{-1}(y) = \\dfrac{3y + 1}{y - 2}$.",
       "La réciproque associe à $y$ son unique antécédent."
      ],
      [
-      "Vérification : §f(f^{-1}(y)) = \\dfrac{2 \\cdot \\frac{3y+1}{y-2} + 1}{\\frac{3y+1}{y-2} - 3} = \\dfrac{\\frac{6y + 2 + y - 2}{y - 2}}{\\frac{3y + 1 - 3y + 6}{y - 2}}",
+      "Vérification : $f(f^{-1}(y)) = \\dfrac{2 \\cdot \\frac{3y+1}{y-2} + 1}{\\frac{3y+1}{y-2} - 3} = \\dfrac{\\frac{6y + 2 + y - 2}{y - 2}}{\\frac{3y + 1 - 3y + 6}{y - 2}}$",
       "On remplace $x$ par $f^{-1}(y)$ dans $f$ et on met sur le même dénominateur."
      ],
      [
@@ -597,7 +839,7 @@ export const rigorBank = {
     "q": "Montrer que $(g \\circ f)^{-1} = f^{-1} \\circ g^{-1}$ lorsque $f$ et $g$ sont bijectives.",
     "lines": [
      [
-      "Soit $z \\in G$. §(g \\circ f)(x) = z \\iff g(f(x)) = z",
+      "Soit $z \\in G$. $(g \\circ f)(x) = z \\iff g(f(x)) = z$",
       "On cherche l'antécédent de $z$ par $g \\circ f$."
      ],
      [
@@ -621,11 +863,11 @@ export const rigorBank = {
     "q": "Trouver $a, b, c$ tels que $x^2 + 3x + 2 = a(x - 1)^2 + b(x - 1) + c$ pour tout $x$.",
     "lines": [
      [
-      "Développons : §a(x-1)^2 + b(x-1) + c = ax^2 + (-2a + b)x + (a - b + c)",
+      "Développons : $a(x-1)^2 + b(x-1) + c = ax^2 + (-2a + b)x + (a - b + c)$",
       "$(x - 1)^2 = x^2 - 2x + 1$, puis on regroupe par puissances de $x$."
      ],
      [
-      "Deux polynômes sont égaux si et seulement si leurs coefficients sont égaux : §a = 1,\\ -2a + b = 3,\\ a - b + c = 2",
+      "Deux polynômes sont égaux si et seulement si leurs coefficients sont égaux : $a = 1,\\ -2a + b = 3,\\ a - b + c = 2$",
       "Principe d'identification : coefficient de $x^2$, de $x$, puis terme constant."
      ],
      [
@@ -647,11 +889,11 @@ export const rigorBank = {
     "q": "Factoriser $x^3 - 8$.",
     "lines": [
      [
-      "On reconnaît $8 = 2^3$ : §x^3 - 8 = x^3 - 2^3.",
+      "On reconnaît $8 = 2^3$ : $x^3 - 8 = x^3 - 2^3$.",
       "On fait apparaître deux cubes."
      ],
      [
-      "Formule : §a^3 - b^3 = (a - b)(a^2 + ab + b^2) avec $a = x$ et $b = 2$.",
+      "Formule : $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ avec $a = x$ et $b = 2$.",
       "Identité à connaître."
      ],
      [
@@ -659,7 +901,7 @@ export const rigorBank = {
       "On remplace."
      ],
      [
-      "Vérification : §(x - 2)(x^2 + 2x + 4) = x^3 + 2x^2 + 4x - 2x^2 - 4x - 8 = x^3 - 8",
+      "Vérification : $(x - 2)(x^2 + 2x + 4) = x^3 + 2x^2 + 4x - 2x^2 - 4x - 8 = x^3 - 8$",
       "On redéveloppe pour contrôler."
      ]
     ],
@@ -688,7 +930,8 @@ export const rigorBank = {
  },
  "notion-2-c1": {
   "tools": [
-   "T2"
+   "T2",
+   "T12"
   ],
   "proofs": [
    {
@@ -696,19 +939,19 @@ export const rigorBank = {
     "q": "Montrer que $a$ est racine de $P$ si et seulement si $(x - a)$ divise $P$.",
     "lines": [
      [
-      "Division de $P$ par $(x - a)$ : §P(x) = (x - a)Q(x) + R, où $R$ est un nombre.",
+      "Division de $P$ par $(x - a)$ : $P(x) = (x - a)Q(x) + R$, où $R$ est un nombre.",
       "Le reste a un degré strictement inférieur à $1$ : c'est une constante."
      ],
      [
-      "On remplace $x$ par $a$ : §P(a) = 0 \\times Q(a) + R = R.",
+      "On remplace $x$ par $a$ : $P(a) = 0 \\times Q(a) + R = R$.",
       "Le facteur $(x - a)$ s'annule en $x = a$."
      ],
      [
-      "Donc §R = P(a).",
+      "Donc $R = P(a)$.",
       "Le reste est exactement $P(a)$."
      ],
      [
-      "Si $P(a) = 0$, alors $R = 0$ et §P(x) = (x - a)Q(x).",
+      "Si $P(a) = 0$, alors $R = 0$ et $P(x) = (x - a)Q(x)$.",
       "Le polynôme se factorise par $(x - a)$."
      ]
     ],
@@ -723,7 +966,7 @@ export const rigorBank = {
       "On teste de petites valeurs : $1$ est racine."
      ],
      [
-      "Horner avec $1, 0, -7, 6$ et $a = 1$ : §1,\\ 0 + 1 = 1,\\ -7 + 1 = -6,\\ 6 - 6 = 0",
+      "Horner avec $1, 0, -7, 6$ et $a = 1$ : $1,\\ 0 + 1 = 1,\\ -7 + 1 = -6,\\ 6 - 6 = 0$",
       "Le reste est bien $0$ et le quotient a pour coefficients $1, 1, -6$."
      ],
      [
@@ -736,6 +979,25 @@ export const rigorBank = {
      ]
     ],
     "c": "$P(x) = (x - 1)(x - 2)(x + 3)$."
+   },
+   {
+    "t": "Factoriser par identification des coefficients",
+    "q": "Sachant que $1$ est racine de $P(x) = x^3 - 7x + 6$, trouver $\\alpha, \\beta$ tels que $P(x) = (x - 1)(x^2 + \\alpha x + \\beta)$.",
+    "lines": [
+     [
+      "Développons : $(x - 1)(x^2 + \\alpha x + \\beta) = x^3 + (\\alpha - 1)x^2 + (\\beta - \\alpha)x - \\beta$",
+      "On multiplie chaque terme, puis on regroupe par puissances de $x$."
+     ],
+     [
+      "On identifie avec $x^3 + 0x^2 - 7x + 6$ : $\\alpha - 1 = 0,\\ \\beta - \\alpha = -7,\\ -\\beta = 6$",
+      "Deux polynômes sont égaux quand leurs coefficients sont égaux."
+     ],
+     [
+      "Donc $\\alpha = 1$ et $\\beta = -6$. Cohérence : $\\beta - \\alpha = -6 - 1 = -7$.",
+      "La troisième égalité sert de vérification."
+     ]
+    ],
+    "c": "$P(x) = (x - 1)(x^2 + x - 6)$. C'est la même factorisation que par division, par une méthode différente."
    }
   ]
  },
@@ -764,13 +1026,37 @@ export const rigorBank = {
      ]
     ],
     "c": "$A = B \\times (x + 2) + (-x + 1)$. Vérification : $(x^2 + 1)(x + 2) = x^3 + 2x^2 + x + 2$ ; en ajoutant $-x + 1$ on retrouve $x^3 + 2x^2 + 3$."
+   },
+   {
+    "t": "Le quotient et le reste sont uniques",
+    "q": "Montrer que si $A = BQ + R = BQ' + R'$ avec $\\deg R < \\deg B$ et $\\deg R' < \\deg B$, alors $Q = Q'$ et $R = R'$.",
+    "lines": [
+     [
+      "On soustrait les deux égalités : $B(Q - Q') = R' - R$.",
+      "On regroupe les $Q$ d'un côté, les $R$ de l'autre."
+     ],
+     [
+      "Le degré de $R' - R$ est strictement inférieur à $\\deg B$.",
+      "La différence de deux restes reste « petite »."
+     ],
+     [
+      "Si $Q \\neq Q'$, le degré de $B(Q - Q')$ est au moins $\\deg B$ : contradiction.",
+      "Les degrés s'additionnent dans un produit."
+     ],
+     [
+      "Donc $Q = Q'$, puis $R' - R = 0$, c'est-à-dire $R = R'$.",
+      "On reporte dans l'égalité de départ."
+     ]
+    ],
+    "c": "La division euclidienne donne un seul quotient et un seul reste."
    }
   ]
  },
  "notion-3-a1": {
   "tools": [
    "T3",
-   "T5"
+   "T5",
+   "T14"
   ],
   "proofs": [
    {
@@ -778,11 +1064,11 @@ export const rigorBank = {
     "q": "Résoudre dans $\\mathbb{R}$ : $\\dfrac{x + 1}{x - 2} = 3$.",
     "lines": [
      [
-      "Condition d'existence : §x - 2 \\neq 0, donc §x \\neq 2.",
+      "Condition d'existence : $x - 2 \\neq 0$, donc $x \\neq 2$.",
       "On commence toujours par dire pour quelles valeurs l'expression existe."
      ],
      [
-      "Pour $x \\neq 2$ : §\\dfrac{x + 1}{x - 2} = 3 \\iff x + 1 = 3(x - 2)",
+      "Pour $x \\neq 2$ : $\\dfrac{x + 1}{x - 2} = 3 \\iff x + 1 = 3(x - 2)$",
       "On multiplie par $x - 2$, qui est non nul : c'est une équivalence."
      ],
      [
@@ -795,12 +1081,63 @@ export const rigorBank = {
      ]
     ],
     "c": "$S = \\left\\{\\dfrac{7}{2}\\right\\}$."
+   },
+   {
+    "t": "Un problème rédigé en 5 étapes",
+    "q": "Un taxi facture $500$ FCFA de prise en charge plus $300$ FCFA par kilomètre. Un trajet coûte $4100$ FCFA. Quelle est sa longueur ?",
+    "lines": [
+     [
+      "Inconnue : soit $x$ le nombre de kilomètres.",
+      "On nomme ce qu'on cherche."
+     ],
+     [
+      "Équation : $500 + 300x = 4100$.",
+      "Prise en charge, plus prix du kilomètre fois le nombre de kilomètres."
+     ],
+     [
+      "Résolution : $300x = 3600 \\iff x = 12$.",
+      "On retire $500$, puis on divise par $300$."
+     ],
+     [
+      "Vérification : $500 + 300 \\times 12 = 4100$.",
+      "On remplace dans l'énoncé."
+     ],
+     [
+      "Conclusion : le trajet fait $12$ km.",
+      "On répond par une phrase, avec l'unité."
+     ]
+    ],
+    "c": "Le trajet fait $12$ km."
+   },
+   {
+    "t": "Équation avec une valeur absolue",
+    "q": "Résoudre $|2x - 1| = 3$.",
+    "lines": [
+     [
+      "$|u| = 3 \\iff u = 3 \\text{ ou } u = -3$",
+      "Deux nombres ont pour valeur absolue $3$ : $3$ et $-3$."
+     ],
+     [
+      "$2x - 1 = 3 \\iff x = 2$",
+      "Premier cas."
+     ],
+     [
+      "$2x - 1 = -3 \\iff x = -1$",
+      "Second cas."
+     ],
+     [
+      "Vérification : $|2 \\times 2 - 1| = 3$ et $|2 \\times (-1) - 1| = 3$.",
+      "Les deux valeurs conviennent."
+     ]
+    ],
+    "c": "$S = \\{-1, 2\\}$."
    }
   ]
  },
  "notion-3-b1": {
   "tools": [
-   "T7"
+   "T7",
+   "T13"
   ],
   "proofs": [
    {
@@ -808,7 +1145,7 @@ export const rigorBank = {
     "q": "Résoudre dans $\\mathbb{R}$ : $\\dfrac{x - 1}{x + 2} \\geq 0$.",
     "lines": [
      [
-      "Condition d'existence : §x \\neq -2.",
+      "Condition d'existence : $x \\neq -2$.",
       "Le dénominateur ne doit pas être nul."
      ],
      [
@@ -816,7 +1153,7 @@ export const rigorBank = {
       "Son signe change selon $x$, donc le sens de l'inégalité changerait aussi : piège classique."
      ],
      [
-      "$x - 1 \\geq 0 \\iff x \\geq 1 et §x + 2 > 0 \\iff x > -2.$",
+      "$x - 1 \\geq 0 \\iff x \\geq 1$ et $x + 2 > 0 \\iff x > -2$.",
       "On étudie le signe de chaque facteur : une ligne par facteur dans le tableau."
      ],
      [
@@ -829,13 +1166,60 @@ export const rigorBank = {
      ]
     ],
     "c": "$S = ]-\\infty, -2[ \\cup [1, +\\infty[$. Le nombre $-2$ est exclu (interdit) et $1$ est inclus (le quotient vaut $0$)."
+   },
+   {
+    "t": "Le signe de $ax + b$",
+    "q": "Étudier le signe de $-2x + 6$.",
+    "lines": [
+     [
+      "$-2x + 6 = 0 \\iff x = 3$",
+      "Il s'annule en $x = -\\frac{b}{a} = 3$ : c'est là que son signe change."
+     ],
+     [
+      "$-2x + 6 > 0 \\iff -2x > -6 \\iff x < 3$",
+      "On divise par $-2$ : le sens de l'inégalité change."
+     ],
+     [
+      "Donc $-2x + 6 < 0 \\iff x > 3$.",
+      "Le contraire."
+     ],
+     [
+      "Tableau : $+$ pour $x < 3$, $0$ en $x = 3$, $-$ pour $x > 3$.",
+      "Comme $a = -2 < 0$, l'expression est positive puis négative."
+     ]
+    ],
+    "c": "Règle : $ax + b$ a le signe de $a$ à droite de $-\\frac{b}{a}$ et le signe contraire à gauche."
+   },
+   {
+    "t": "Inéquation avec valeur interdite",
+    "q": "Résoudre $\\dfrac{2x + 1}{x - 3} \\leq 0$.",
+    "lines": [
+     [
+      "Valeur interdite : $x \\neq 3$.",
+      "Le dénominateur ne doit pas s'annuler."
+     ],
+     [
+      "Le numérateur s'annule en $-\\frac{1}{2}$ ; le dénominateur en $3$.",
+      "Ce sont les deux valeurs où un signe change."
+     ],
+     [
+      "Pour $x < -\\frac{1}{2}$ : $(-)/(-) > 0$. Pour $-\\frac{1}{2} < x < 3$ : $(+)/(-) < 0$. Pour $x > 3$ : $(+)/(+) > 0$.",
+      "On lit le tableau zone par zone avec la règle des signes."
+     ],
+     [
+      "On veut $\\leq 0$ : on garde la zone négative et la valeur $-\\frac{1}{2}$ (quotient nul) ; on exclut $3$.",
+      "Crochet fermé en $-\\frac{1}{2}$, crochet ouvert en $3$."
+     ]
+    ],
+    "c": "$S = \\left[-\\dfrac{1}{2},\\ 3\\right[$."
    }
   ]
  },
  "notion-4-a1": {
   "tools": [
    "T1",
-   "T5"
+   "T5",
+   "T15"
   ],
   "proofs": [
    {
@@ -843,7 +1227,7 @@ export const rigorBank = {
     "q": "Soit $ax^2 + bx + c = 0$ avec $a \\neq 0$. Retrouver la formule des solutions.",
     "lines": [
      [
-      "On factorise par $a$ : §a\\left(x^2 + \\dfrac{b}{a}x + \\dfrac{c}{a}\\right) = 0.",
+      "On factorise par $a$ : $a\\left(x^2 + \\dfrac{b}{a}x + \\dfrac{c}{a}\\right) = 0$.",
       "On veut faire apparaître un carré."
      ],
      [
@@ -851,26 +1235,119 @@ export const rigorBank = {
       "Identité remarquable à l'envers : $(u + v)^2 = u^2 + 2uv + v^2$ avec $2uv = \\frac{b}{a}x$."
      ],
      [
-      "Donc §ax^2 + bx + c = a\\left[\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{b^2 - 4ac}{4a^2}\\right]",
+      "Donc $ax^2 + bx + c = a\\left[\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{b^2 - 4ac}{4a^2}\\right]$",
       "On regroupe les constantes : $\\frac{c}{a} - \\frac{b^2}{4a^2} = \\frac{4ac - b^2}{4a^2}$."
      ],
      [
-      "Avec §\\Delta = b^2 - 4ac : l'équation devient §\\left(x + \\dfrac{b}{2a}\\right)^2 = \\dfrac{\\Delta}{4a^2}.",
+      "Avec $\\Delta = b^2 - 4ac$ : l'équation devient $\\left(x + \\dfrac{b}{2a}\\right)^2 = \\dfrac{\\Delta}{4a^2}$.",
       "C'est la forme canonique. Un carré est toujours $\\geq 0$."
      ],
      [
-      "Si $\\Delta < 0$ : aucune solution. Si $\\Delta = 0$ : §x = -\\dfrac{b}{2a}. Si $\\Delta > 0$ : §x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}.",
+      "Si $\\Delta < 0$ : aucune solution. Si $\\Delta = 0$ : $x = -\\dfrac{b}{2a}$. Si $\\Delta > 0$ : $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
       "On discute selon le signe de $\\Delta$."
      ]
     ],
     "c": "On a démontré la formule du cours."
+   },
+   {
+    "t": "Forme canonique par $\\alpha$ et $\\beta$ (cas $a \\neq 1$)",
+    "q": "Mettre $2x^2 + 10x + 7$ sous forme canonique.",
+    "lines": [
+     [
+      "$a = 2$, $b = 10$, $c = 7$.",
+      "On repère les coefficients."
+     ],
+     [
+      "$\\alpha = -\\dfrac{b}{2a} = -\\dfrac{10}{4} = -\\dfrac{5}{2}$",
+      "La forme canonique est $a(x - \\alpha)^2 + \\beta$."
+     ],
+     [
+      "$\\beta = f(\\alpha) = 2 \\times \\dfrac{25}{4} - 10 \\times \\dfrac{5}{2} + 7 = \\dfrac{25}{2} - 25 + 7 = -\\dfrac{11}{2}$",
+      "$\\beta$ est la valeur du trinôme en $\\alpha$."
+     ],
+     [
+      "Donc $2x^2 + 10x + 7 = 2\\left(x + \\dfrac{5}{2}\\right)^2 - \\dfrac{11}{2}$",
+      "On remplace dans la forme canonique."
+     ]
+    ],
+    "c": "Vérification : $2(x^2 + 5x + \\frac{25}{4}) - \\frac{11}{2} = 2x^2 + 10x + 7$. Le sommet de la parabole est $\\left(-\\frac{5}{2}, -\\frac{11}{2}\\right)$."
+   },
+   {
+    "t": "Résoudre sans discriminant",
+    "q": "Résoudre $9x^2 - 16 = 0$ puis $4x^2 + 12x + 9 = 0$.",
+    "lines": [
+     [
+      "$9x^2 - 16 = (3x)^2 - 4^2 = (3x - 4)(3x + 4)$",
+      "Différence de deux carrés."
+     ],
+     [
+      "$(3x - 4)(3x + 4) = 0 \\iff x = \\dfrac{4}{3} \\text{ ou } x = -\\dfrac{4}{3}$",
+      "Produit nul."
+     ],
+     [
+      "$4x^2 + 12x + 9 = (2x + 3)^2$",
+      "Identité remarquable : $(2x)^2 + 2 \\times 2x \\times 3 + 3^2$."
+     ],
+     [
+      "$(2x + 3)^2 = 0 \\iff x = -\\dfrac{3}{2}$",
+      "Un carré est nul seulement si ce qu'il contient est nul."
+     ]
+    ],
+    "c": "$S_1 = \\left\\{-\\frac{4}{3}, \\frac{4}{3}\\right\\}$ et $S_2 = \\left\\{-\\frac{3}{2}\\right\\}$."
+   },
+   {
+    "t": "Racine évidente puis produit des racines",
+    "q": "Résoudre $2x^2 - 5x + 3 = 0$ sans calculer $\\Delta$.",
+    "lines": [
+     [
+      "$f(1) = 2 - 5 + 3 = 0$ : $1$ est racine évidente.",
+      "On teste $1$, $-1$, $2$..."
+     ],
+     [
+      "Le produit des racines vaut $\\dfrac{c}{a} = \\dfrac{3}{2}$.",
+      "Formule du produit."
+     ],
+     [
+      "Donc l'autre racine est $x_2 = \\dfrac{3/2}{1} = \\dfrac{3}{2}$.",
+      "$x_1 \\times x_2 = \\frac{3}{2}$ avec $x_1 = 1$."
+     ],
+     [
+      "Vérification avec la somme : $1 + \\dfrac{3}{2} = \\dfrac{5}{2} = -\\dfrac{b}{a}$.",
+      "La somme des racines vaut $-\\frac{b}{a} = \\frac{5}{2}$."
+     ]
+    ],
+    "c": "$S = \\left\\{1, \\dfrac{3}{2}\\right\\}$."
+   },
+   {
+    "t": "Démonstration de la somme et du produit des racines",
+    "q": "Si $\\Delta \\geq 0$ et que $x_1, x_2$ sont les racines de $ax^2 + bx + c$, montrer que $x_1 + x_2 = -\\frac{b}{a}$ et $x_1 x_2 = \\frac{c}{a}$.",
+    "lines": [
+     [
+      "$x_1 = \\dfrac{-b + \\sqrt{\\Delta}}{2a}, \\quad x_2 = \\dfrac{-b - \\sqrt{\\Delta}}{2a}$",
+      "Les deux racines."
+     ],
+     [
+      "$x_1 + x_2 = \\dfrac{-2b}{2a} = -\\dfrac{b}{a}$",
+      "Les $\\sqrt{\\Delta}$ se compensent."
+     ],
+     [
+      "$x_1 x_2 = \\dfrac{b^2 - \\Delta}{4a^2}$",
+      "Produit $(u + v)(u - v) = u^2 - v^2$ avec $u = -b$ et $v = \\sqrt{\\Delta}$."
+     ],
+     [
+      "$= \\dfrac{b^2 - (b^2 - 4ac)}{4a^2} = \\dfrac{4ac}{4a^2} = \\dfrac{c}{a}$",
+      "On remplace $\\Delta$ par $b^2 - 4ac$."
+     ]
+    ],
+    "c": "On a démontré $S = -\\frac{b}{a}$ et $P = \\frac{c}{a}$."
    }
   ]
  },
  "notion-4-b1": {
   "tools": [
    "T2",
-   "T7"
+   "T7",
+   "T13"
   ],
   "proofs": [
    {
@@ -899,6 +1376,25 @@ export const rigorBank = {
      ]
     ],
     "c": "Signe de $a$ à l'extérieur des racines, signe contraire entre les racines."
+   },
+   {
+    "t": "Une inéquation à ramener d'un seul côté",
+    "q": "Résoudre $x^2 + 3x - 5 < -x + 2$.",
+    "lines": [
+     [
+      "$x^2 + 3x - 5 < -x + 2 \\iff x^2 + 4x - 7 < 0$",
+      "On met tout du même côté pour comparer à $0$."
+     ],
+     [
+      "$\\Delta = 16 + 28 = 44$, racines $x = \\dfrac{-4 \\pm 2\\sqrt{11}}{2} = -2 \\pm \\sqrt{11}$",
+      "$\\sqrt{44} = 2\\sqrt{11}$."
+     ],
+     [
+      "$a = 1 > 0$ : le trinôme est négatif entre les racines.",
+      "Règle du signe du trinôme."
+     ]
+    ],
+    "c": "$S = \\left]-2 - \\sqrt{11},\\ -2 + \\sqrt{11}\\right[$."
    }
   ]
  },
@@ -914,7 +1410,7 @@ export const rigorBank = {
       "$a_{ij}$ est le nombre situé ligne $i$, colonne $j$."
      ],
      [
-      "Par définition, §(A + B)_{ij} = a_{ij} + b_{ij}.",
+      "Par définition, $(A + B)_{ij} = a_{ij} + b_{ij}$.",
       "L'addition se fait case par case."
      ],
      [
@@ -931,14 +1427,16 @@ export const rigorBank = {
   ]
  },
  "notion-5-b1": {
-  "tools": [],
+  "tools": [
+   "T16"
+  ],
   "proofs": [
    {
     "t": "Calculer un produit avec la formule",
     "q": "Calculer $AB$ pour $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ et $B = \\begin{pmatrix} 0 & 1 \\\\ 5 & 2 \\end{pmatrix}$.",
     "lines": [
      [
-      "Formule : §(AB)_{ij} = \\sum_{k} a_{ik} b_{kj}",
+      "Formule : $(AB)_{ij} = \\sum_{k} a_{ik} b_{kj}$",
       "Le coefficient ligne $i$, colonne $j$ s'obtient en multipliant terme à terme la ligne $i$ de $A$ par la colonne $j$ de $B$, puis en additionnant."
      ],
      [
@@ -950,7 +1448,7 @@ export const rigorBank = {
       "Ligne 1 de $A$ avec colonne 2 de $B$."
      ],
      [
-      "$(AB)_{21} = 3 \\times 0 + 4 \\times 5 = 20 et §(AB)_{22} = 3 \\times 1 + 4 \\times 2 = 11$",
+      "$(AB)_{21} = 3 \\times 0 + 4 \\times 5 = 20$ et $(AB)_{22} = 3 \\times 1 + 4 \\times 2 = 11$",
       "Même principe avec la ligne 2 de $A$."
      ]
     ],
@@ -969,15 +1467,76 @@ export const rigorBank = {
       "Produit ligne par colonne : $-ab + ba = 0$ et $cd - dc = 0$."
      ],
      [
-      "Donc §AM = (ad - bc) I_2.",
+      "Donc $AM = (ad - bc) I_2$.",
       "On obtient le déterminant fois la matrice identité."
      ],
      [
-      "Si $ad - bc \\neq 0$ : §A \\times \\dfrac{1}{ad - bc} M = I_2.",
+      "Si $ad - bc \\neq 0$ : $A \\times \\dfrac{1}{ad - bc} M = I_2$.",
       "On divise par le déterminant, ce qui est permis car il est non nul."
      ]
     ],
     "c": "$A^{-1} = \\dfrac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$ quand $ad - bc \\neq 0$."
+   },
+   {
+    "t": "Quand le produit existe, et quelle taille a-t-il ?",
+    "q": "$A$ est de dimension $2 \\times 3$ et $B$ de dimension $3 \\times 4$. Les produits $AB$ et $BA$ existent-ils ?",
+    "lines": [
+     [
+      "Pour $AB$ : colonnes de $A$ = $3$ = lignes de $B$.",
+      "Règle : $(m \\times n) \\cdot (n \\times p)$ est possible."
+     ],
+     [
+      "Le résultat a les lignes de $A$ et les colonnes de $B$ : $AB$ est de dimension $2 \\times 4$.",
+      "On garde les lignes de la première, les colonnes de la seconde."
+     ],
+     [
+      "Pour $BA$ : colonnes de $B$ = $4$, lignes de $A$ = $2$ : $4 \\neq 2$.",
+      "Les dimensions ne sont pas compatibles."
+     ]
+    ],
+    "c": "$AB$ existe ($2 \\times 4$) mais $BA$ n'existe pas : l'ordre compte, même pour l'existence."
+   },
+   {
+    "t": "Un système écrit avec des matrices",
+    "q": "Résoudre $x + 2y = 4$ et $3x + 4y = 10$ avec des matrices.",
+    "lines": [
+     [
+      "$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix},\\ X = \\begin{pmatrix} x \\\\ y \\end{pmatrix},\\ B = \\begin{pmatrix} 4 \\\\ 10 \\end{pmatrix}$ : le système équivaut à $AX = B$.",
+      "Le produit ligne par colonne redonne les deux équations."
+     ],
+     [
+      "$\\det A = 1 \\times 4 - 2 \\times 3 = -2 \\neq 0$ : $A$ est inversible.",
+      "Condition pour utiliser l'inverse."
+     ],
+     [
+      "$A^{-1} = \\dfrac{1}{-2}\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ \\tfrac{3}{2} & -\\tfrac{1}{2} \\end{pmatrix}$",
+      "Formule de l'inverse $2 \\times 2$."
+     ],
+     [
+      "$X = A^{-1}B = \\begin{pmatrix} -2 \\times 4 + 10 \\\\ \\tfrac{3}{2} \\times 4 - \\tfrac{1}{2} \\times 10 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$",
+      "On multiplie les deux côtés de $AX = B$ par $A^{-1}$."
+     ]
+    ],
+    "c": "$x = 2$ et $y = 1$. Vérification : $2 + 2 = 4$ et $6 + 4 = 10$."
+   },
+   {
+    "t": "La distributivité $A(B + C) = AB + AC$",
+    "q": "Montrer que $A(B + C) = AB + AC$ pour des matrices de dimensions compatibles.",
+    "lines": [
+     [
+      "Le coefficient $(i, j)$ de $A(B + C)$ est $\\sum_k a_{ik}(b_{kj} + c_{kj})$.",
+      "Formule du produit appliquée à la matrice $B + C$."
+     ],
+     [
+      "$= \\sum_k a_{ik}b_{kj} + \\sum_k a_{ik}c_{kj}$",
+      "On distribue dans la somme, comme avec des nombres."
+     ],
+     [
+      "$= (AB)_{ij} + (AC)_{ij}$",
+      "On reconnaît les coefficients de $AB$ et de $AC$."
+     ]
+    ],
+    "c": "Les deux matrices ont les mêmes coefficients : $A(B + C) = AB + AC$."
    }
   ]
  }
