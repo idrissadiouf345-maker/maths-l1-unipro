@@ -802,6 +802,48 @@ export const rigorBank = {
      ]
     ],
     "c": "$g \\circ f \\neq f \\circ g$ : l'ordre compte."
+   },
+   {
+    "t": "La composée de deux surjections est surjective",
+    "q": "Montrer que si $f : E \\to F$ et $g : F \\to G$ sont surjectives, alors $g \\circ f$ est surjective.",
+    "lines": [
+     [
+      "Soit $z \\in G$. On cherche un antécédent de $z$ par $g \\circ f$.",
+      "On prend un élément quelconque de l'arrivée finale."
+     ],
+     [
+      "Comme $g$ est surjective, il existe $y \\in F$ tel que $g(y) = z$.",
+      "On remonte d'un cran : $z$ a un antécédent par $g$."
+     ],
+     [
+      "Comme $f$ est surjective, il existe $x \\in E$ tel que $f(x) = y$.",
+      "On remonte encore : $y$ a un antécédent par $f$."
+     ],
+     [
+      "Alors $(g \\circ f)(x) = g(f(x)) = g(y) = z$.",
+      "On vérifie que $x$ convient."
+     ]
+    ],
+    "c": "Tout $z \\in G$ a un antécédent par $g \\circ f$ : $g \\circ f$ est surjective."
+   },
+   {
+    "t": "Si $g \\circ f$ est surjective, alors $g$ est surjective",
+    "q": "Montrer que si $g \\circ f$ est surjective, alors $g$ est surjective.",
+    "lines": [
+     [
+      "Soit $z \\in G$.",
+      "On prend un élément quelconque de l'arrivée de $g$."
+     ],
+     [
+      "Comme $g \\circ f$ est surjective, il existe $x \\in E$ tel que $g(f(x)) = z$.",
+      "C'est l'hypothèse."
+     ],
+     [
+      "Posons $y = f(x), qui est un élément de $F$$. Alors $g(y) = z$.",
+      "On a trouvé un antécédent de $z$ par $g$."
+     ]
+    ],
+    "c": "$g$ est surjective. (On ne peut rien dire de la surjectivité de $f$ seule.)"
    }
   ]
  },
