@@ -6,6 +6,7 @@ import { MatrixCalculator } from "./matrixCalculator.js";
 import { beginnerGuides } from "../data/beginner.js";
 import { exampleBank } from "../data/examples.js";
 import { scratchBank } from "../data/scratch.js";
+import { rigorBank, rigorTools } from "../data/rigor.js";
 
 export class CourseViewer {
   constructor(containerId, progressTracker, onNavigate) {
@@ -83,10 +84,35 @@ export class CourseViewer {
         <section class="pedagogical-step step-scratch" id="step-scratch">
           <div class="step-badge"><span class="step-num"><i class="fas fa-lightbulb"></i></span> Comprendre depuis zéro</div>
           <div class="step-card">
-            <p class="scratch-intro">Ici, on explique comme si tu n'avais jamais fait de maths. Prends ton temps, lis tranquillement.</p>
+            <p class="scratch-intro">Ici, on explique l'idée avec des mots simples. Juste après, la rédaction rigoureuse (celle du professeur) est expliquée ligne par ligne : c'est elle que tu dois utiliser en devoir.</p>
             ${scratchBank[n.id].map(t => `<p class="scratch-p">${t}</p>`).join('')}
           </div>
         </section>` : ''}
+
+        ${(typeof rigorBank !== 'undefined' && rigorBank[n.id]) ? (() => { const rb = rigorBank[n.id]; return `
+        <!-- RÉDACTION RIGOUREUSE (comme en cours) -->
+        <section class="pedagogical-step step-rigor" id="step-rigor">
+          <div class="step-badge"><span class="step-num"><i class="fas fa-pen-nib"></i></span> Rédaction rigoureuse, comme en cours</div>
+          <div class="step-card">
+            <p class="rigor-intro">C'est ainsi qu'on rédige en devoir et à l'examen, exactement comme le professeur. À gauche : ce qu'on écrit. À droite : ce que cela veut dire.</p>
+            ${(rb.tools && rb.tools.length) ? `
+            <div class="rigor-tools">
+              <h4><i class="fas fa-toolbox"></i> Rappels de 3ème dont tu as besoin</h4>
+              ${rb.tools.map(id => rigorTools[id]).filter(Boolean).map(t => `
+                <div class="rigor-tool"><strong>${t.t}</strong><p>${t.b}</p>${t.e ? `<p class="rigor-tool-ex"><em>Exemple :</em> ${t.e}</p>` : ''}</div>`).join('')}
+            </div>` : ''}
+            ${rb.proofs.map((p, i) => `
+              <div class="rigor-proof">
+                <h4 class="rigor-title"><span class="typed-num">${i + 1}</span> ${p.t}</h4>
+                <p class="rigor-q"><strong>Énoncé :</strong> ${p.q}</p>
+                <div class="rigor-table">
+                  <div class="rigor-head"><div>Ce qu'on écrit (rédaction de devoir)</div><div>Ce que ça veut dire</div></div>
+                  ${p.lines.map(l => `<div class="rigor-row"><div class="rigor-f">${l[0]}</div><div class="rigor-w">${l[1]}</div></div>`).join('')}
+                </div>
+                <p class="rigor-c"><strong>Conclusion :</strong> ${p.c}</p>
+              </div>`).join('')}
+          </div>
+        </section>`; })() : ''}
 
         ${(typeof beginnerGuides !== 'undefined' && beginnerGuides[n.id]) ? (() => { const g = beginnerGuides[n.id]; return `
         <!-- POUR BIEN DÉMARRER (sans jargon) -->
