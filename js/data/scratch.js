@@ -52,7 +52,9 @@ export const scratchBank = {
   "Pour prouver qu'une application est injective : on suppose que deux éléments ont la même image, et on montre qu'ils sont en fait identiques.",
   "Pour prouver qu'elle ne l'est pas : on trouve un seul exemple de deux éléments différents qui ont la même image.",
   "Deuxième méthode : si une fonction est strictement croissante (ou strictement décroissante), elle est injective, car deux nombres différents ne peuvent jamais avoir la même image.",
-  "Astuce générale : on étudie toujours la même équation $f(x) = y$. Injective : a-t-elle au plus une solution ? Surjective : au moins une ? Bijective : exactement une ?"
+  "Astuce générale : on étudie toujours la même équation $f(x) = y$. Injective : a-t-elle au plus une solution ? Surjective : au moins une ? Bijective : exactement une ?",
+  "Ton professeur note les deux nombres $x$ et $x'$ (« $x$ prime »). C'est exactement la même chose que $x$ et $y$ : une deuxième lettre pour un deuxième nombre.",
+  "Attention : la factorisation ne conclut pas toujours. Après avoir obtenu un produit égal à zéro, regarde chaque facteur. Si l'un d'eux peut s'annuler sans que $x = x'$, la fonction n'est PAS injective, et il faut donner un contre-exemple."
  ],
  "notion-1-c4": [
   "**Surjective** veut dire : toutes les tables sont occupées. Aucune table d'arrivée ne reste vide.",

@@ -4328,7 +4328,9 @@ const scratchBank = {
   "Pour prouver qu'une application est injective : on suppose que deux éléments ont la même image, et on montre qu'ils sont en fait identiques.",
   "Pour prouver qu'elle ne l'est pas : on trouve un seul exemple de deux éléments différents qui ont la même image.",
   "Deuxième méthode : si une fonction est strictement croissante (ou strictement décroissante), elle est injective, car deux nombres différents ne peuvent jamais avoir la même image.",
-  "Astuce générale : on étudie toujours la même équation $f(x) = y$. Injective : a-t-elle au plus une solution ? Surjective : au moins une ? Bijective : exactement une ?"
+  "Astuce générale : on étudie toujours la même équation $f(x) = y$. Injective : a-t-elle au plus une solution ? Surjective : au moins une ? Bijective : exactement une ?",
+  "Ton professeur note les deux nombres $x$ et $x'$ (« $x$ prime »). C'est exactement la même chose que $x$ et $y$ : une deuxième lettre pour un deuxième nombre.",
+  "Attention : la factorisation ne conclut pas toujours. Après avoir obtenu un produit égal à zéro, regarde chaque facteur. Si l'un d'eux peut s'annuler sans que $x = x'$, la fonction n'est PAS injective, et il faut donner un contre-exemple."
  ],
  "notion-1-c4": [
   "**Surjective** veut dire : toutes les tables sont occupées. Aucune table d'arrivée ne reste vide.",
@@ -4928,6 +4930,92 @@ const rigorBank = {
   ],
   "proofs": [
    {
+    "t": "L'exercice du professeur : la factorisation ne conclut pas toujours",
+    "q": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = \\dfrac{2x}{x^2 + 1}$. Étudier l'injectivité de $f$.",
+    "lines": [
+     [
+      "Soient $x, x' \\in \\mathbb{R}$ tels que $f(x) = f(x')$.",
+      "Début classique. La lettre $x'$ (« $x$ prime ») est un deuxième nombre, comme $y$ dans les autres preuves."
+     ],
+     [
+      "$\\dfrac{2x}{x^2 + 1} = \\dfrac{2x'}{x'^2 + 1}$",
+      "On écrit l'égalité. Les dénominateurs ne s'annulent jamais : $x^2 + 1 \\geq 1$."
+     ],
+     [
+      "$\\Rightarrow 2x(x'^2 + 1) = 2x'(x^2 + 1)$",
+      "Produit en croix, permis car les dénominateurs sont non nuls."
+     ],
+     [
+      "$\\Rightarrow x(x'^2 + 1) = x'(x^2 + 1)$",
+      "On divise les deux côtés par $2$."
+     ],
+     [
+      "$\\Rightarrow xx'^2 + x = x'x^2 + x'$",
+      "On développe."
+     ],
+     [
+      "$\\Rightarrow xx'^2 - x'x^2 + x - x' = 0$",
+      "On met tout d'un seul côté."
+     ],
+     [
+      "$\\Rightarrow xx'(x' - x) + (x - x') = 0$",
+      "On sort $xx'$ des deux premiers termes."
+     ],
+     [
+      "$\\Rightarrow (x - x') - xx'(x - x') = 0$",
+      "On remplace $x' - x$ par $-(x - x')$ pour faire apparaître le même facteur partout."
+     ],
+     [
+      "$\\Rightarrow (x - x')(1 - xx') = 0$",
+      "Facteur commun $(x - x')$ : c'est la grande factorisation de la preuve."
+     ],
+     [
+      "$\\Rightarrow x - x' = 0 \\text{ ou } 1 - xx' = 0$",
+      "Produit nul."
+     ],
+     [
+      "$\\Rightarrow x = x' \\text{ ou } xx' = 1$",
+      "Premier cas : ce qu'on voulait. Second cas : il ne donne PAS $x = x'$."
+     ],
+     [
+      "Le second cas est possible avec $x \\neq x'$ : prenons $x = 2$ et $x' = \\dfrac{1}{2}$, car $xx' = 1$.",
+      "Il faut donc chercher un contre-exemple : deux nombres différents dont le produit vaut $1$."
+     ],
+     [
+      "$f(2) = \\dfrac{4}{5}$ et $f\\left(\\dfrac{1}{2}\\right) = \\dfrac{1}{\\frac{1}{4} + 1} = \\dfrac{4}{5}$.",
+      "Vérification directe : les deux images sont égales."
+     ]
+    ],
+    "c": "$2 \\neq \\frac{1}{2}$ mais $f(2) = f\\left(\\frac{1}{2}\\right)$ : $f$ n'est pas injective. Règle d'or : après la factorisation, regarde le second facteur. S'il ne peut jamais s'annuler (ou seulement quand $x = x'$), $f$ est injective. S'il peut s'annuler avec $x \\neq x'$, $f$ ne l'est pas."
+   },
+   {
+    "t": "Rendre l'exercice injectif en réduisant l'ensemble de départ",
+    "q": "Montrer que la restriction de $f(x) = \\dfrac{2x}{x^2 + 1}$ à $[-1, 1]$ est injective.",
+    "lines": [
+     [
+      "Soient $x, x' \\in [-1, 1]$ tels que $f(x) = f(x')$.",
+      "On reprend le début de la preuve précédente."
+     ],
+     [
+      "Par le même calcul, $(x - x')(1 - xx') = 0$.",
+      "La factorisation ne dépend pas de l'ensemble de départ."
+     ],
+     [
+      "Si $xx' = 1$ : comme $|x| \\leq 1$ et $|x'| \\leq 1$, on a $|x||x'| \\leq 1$, avec égalité seulement si $|x| = |x'| = 1$.",
+      "Un produit de deux nombres de valeur absolue au plus $1$ vaut au plus $1$."
+     ],
+     [
+      "Comme $xx' = 1 > 0$, $x$ et $x'$ ont le même signe, donc $x = x' = 1$ ou $x = x' = -1$.",
+      "Dans les deux cas $x = x'$."
+     ],
+     [
+      "Dans tous les cas, $x = x'$.",
+      "Les deux facteurs mènent à $x = x'$."
+     ]
+    ],
+    "c": "La restriction de $f$ à $[-1, 1]$ est injective. (On l'a rendue injective en supprimant les nombres $x$ et $\\frac{1}{x}$ qui avaient la même image.)"
+   },
+   {
     "t": "Injectivité d'une fraction (produit en croix)",
     "q": "Montrer que $f : \\mathbb{R} \\setminus \\{3\\} \\to \\mathbb{R}$, $f(x) = \\dfrac{2x + 1}{x - 3}$ est injective.",
     "lines": [
@@ -5113,6 +5201,33 @@ const rigorBank = {
      ]
     ],
     "c": "$f(\\mathbb{R}) = [-4, +\\infty[ \\neq \\mathbb{R}$ : $f$ n'est pas surjective (par exemple $-5$ n'a pas d'antécédent). En revanche $x \\mapsto x^2 - 4x$ de $\\mathbb{R}$ dans $[-4, +\\infty[$ est surjective."
+   },
+   {
+    "t": "Suite de l'exercice du professeur : quelle est l'image de $f$ ?",
+    "q": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = \\dfrac{2x}{x^2 + 1}$. Déterminer $f(\\mathbb{R})$. $f$ est-elle surjective ?",
+    "lines": [
+     [
+      "Soit $y \\in \\mathbb{R}$. $f(x) = y \\iff 2x = y(x^2 + 1) \\iff yx^2 - 2x + y = 0$",
+      "On résout l'équation d'inconnue $x$. Le dénominateur $x^2 + 1$ est toujours non nul."
+     ],
+     [
+      "Si $y = 0$ : l'équation devient $-2x = 0$, de solution $x = 0$.",
+      "Dans ce cas ce n'est plus une équation du second degré."
+     ],
+     [
+      "Si $y \\neq 0$ : c'est une équation du second degré, de discriminant $\\Delta = 4 - 4y^2 = 4(1 - y^2)$.",
+      "$a = y$, $b = -2$, $c = y$ : $\\Delta = b^2 - 4ac$."
+     ],
+     [
+      "Il y a une solution réelle $\\iff \\Delta \\geq 0 \\iff y^2 \\leq 1 \\iff -1 \\leq y \\leq 1$.",
+      "Condition d'existence d'un antécédent."
+     ],
+     [
+      "Pour $y = 2$ : $2x^2 - 2x + 2 = 0$ n'a pas de solution car $\\Delta = -12 < 0$.",
+      "Contre-exemple pour la surjectivité sur $\\mathbb{R}$."
+     ]
+    ],
+    "c": "$f(\\mathbb{R}) = [-1, 1] \\neq \\mathbb{R}$ : $f$ n'est pas surjective de $\\mathbb{R}$ dans $\\mathbb{R}$. Elle l'est de $\\mathbb{R}$ dans $[-1, 1]$."
    }
   ]
  },
