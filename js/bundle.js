@@ -5267,7 +5267,7 @@ const rigorBank = {
       "C'est l'hypothèse."
      ],
      [
-      "Posons $y = f(x), qui est un élément de $F$$. Alors $g(y) = z$.",
+      "Posons $y = f(x)$, qui est un élément de $F$. Alors $g(y) = z$.",
       "On a trouvé un antécédent de $z$ par $g$."
      ]
     ],
